@@ -1,0 +1,12 @@
+{
+  "title": "Core Concepts",
+  "pages": [
+    "index",
+    "architecture",
+    "agents",
+    "tools",
+    "hitl",
+    "context",
+    "mcp"
+  ]
+}

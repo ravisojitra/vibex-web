@@ -1,0 +1,267 @@
+---
+title: Skills
+description: Learn about Vibe's skills system for extending AI capabilities with specialized workflows and integrations.
+icon: Sparkles
+---
+
+# Skills System
+
+Skills are specialized capabilities that extend what Vibe can do. They provide focused functionality for specific tasks like managing Linear issues, querying Notion databases, or executing custom workflows.
+
+## What Are Skills?
+
+Skills are pre-configured workflows that combine:
+
+- **Specialized prompts** - Context about how to perform the task
+- **Tool access** - Specific integrations and APIs
+- **Domain knowledge** - Best practices for the task
+
+Think of skills as giving Vibe expertise in specific areas.
+
+## Built-in Skills
+
+### Notion Skill
+
+Query and manage your Notion workspace.
+
+**Capabilities:**
+- Search databases
+- Create and update pages
+- Query database entries
+- Manage content
+
+**Example usage:**
+```
+Find all blog posts in Notion that are marked as draft
+```
+
+```
+Create a new page in the Ideas database with this content
+```
+
+### Linear Skill
+
+Manage Linear issues and projects.
+
+**Capabilities:**
+- Create issues
+- Update issue status
+- Search issues
+- Manage projects
+
+**Example usage:**
+```
+Create a Linear issue for implementing user profiles
+```
+
+```
+What issues are assigned to me this sprint?
+```
+
+## Using Skills
+
+### Automatic Activation
+
+Vibe automatically activates relevant skills based on your request:
+
+```
+Create a Linear issue for the bug we just found
+```
+
+The Linear skill activates, uses the correct API, and creates the issue with proper formatting.
+
+### Explicit Skill Requests
+
+You can also explicitly invoke skills:
+
+```
+Use the Notion skill to find all published articles
+```
+
+## Skill Contexts
+
+### Connected Accounts
+
+Skills use your connected integrations:
+
+1. Connect the service (Linear, Notion, etc.)
+2. Skills automatically have access
+3. Authentication is handled securely
+
+### Project Context
+
+Skills understand your project context:
+- Current codebase structure
+- Recent conversations
+- User preferences
+
+## Skill Capabilities
+
+### Read Operations
+
+Skills can fetch data from external services:
+
+```
+Get all open issues from Linear
+```
+
+```
+List all databases in my Notion workspace
+```
+
+### Write Operations
+
+Skills can create and modify data:
+
+```
+Mark the auth-bug issue as resolved in Linear
+```
+
+```
+Update the blog post in Notion to add a new section
+```
+
+<Callout type="info">
+Write operations may ask for confirmation before executing, especially for destructive actions.
+</Callout>
+
+### Complex Workflows
+
+Skills can perform multi-step operations:
+
+```
+For each bug issue in Linear, create a test case in the codebase
+```
+
+## Skill Parameters
+
+Some skills accept configuration:
+
+### Notion Skill
+
+| Parameter | Description |
+|-----------|-------------|
+| `workspace` | Which Notion workspace to use |
+| `database` | Target database for queries |
+
+### Linear Skill
+
+| Parameter | Description |
+|-----------|-------------|
+| `team` | Target Linear team |
+| `project` | Target project |
+
+## Combining Skills with Code
+
+Skills work alongside code generation:
+
+```
+1. Fetch the blog posts from Notion
+2. Generate a BlogList component to display them
+3. Create an API route to fetch fresh data
+```
+
+## Creating Custom Skills
+
+<Callout type="info">
+Custom skill creation is coming soon. Currently, Vibe supports the built-in skills listed above.
+</Callout>
+
+Custom skills will allow you to:
+- Define specialized workflows
+- Add domain-specific knowledge
+- Create reusable automation
+
+## Best Practices
+
+### Be Specific
+
+```
+✅ Create a Linear issue in the "Frontend" project with priority "High"
+❌ Create an issue
+```
+
+### Provide Context
+
+```
+✅ Find Notion pages in the "Documentation" database that mention "authentication"
+❌ Find pages about auth
+```
+
+### Use Natural Language
+
+Skills understand natural requests:
+
+```
+What bugs are blocking the release in Linear?
+```
+
+```
+Update the Notion page about deployment with the new process
+```
+
+## Troubleshooting
+
+### Skill Not Activating
+
+If a skill doesn't activate:
+
+```
+Use the Linear skill to create an issue for implementing dark mode
+```
+
+### Connection Issues
+
+If a skill can't connect:
+
+```
+Check if Linear is connected and working
+```
+
+### Permission Errors
+
+If you see permission errors:
+
+1. Verify the integration is connected
+2. Check that API keys are valid
+3. Ensure the account has necessary permissions
+
+## Skill Outputs
+
+### Data Display
+
+Skills format output for readability:
+
+```
+Found 5 issues in Linear:
+1. [HIGH] Fix login bug (#123)
+2. [MED] Update user profile (#124)
+3. [LOW] Add dark mode (#125)
+...
+```
+
+### Action Confirmations
+
+After write operations:
+
+```
+✓ Created Linear issue: "Implement user profiles" (#156)
+  Priority: High
+  Team: Frontend
+  Assignee: You
+```
+
+## Future Skills
+
+Planned skills include:
+
+- **GitHub Skill** - Repository management, PRs, issues
+- **Slack Skill** - Send messages, create channels
+- **Calendar Skill** - Schedule events, check availability
+- **Analytics Skill** - Query PostHog, Mixpanel data
+
+## Next Steps
+
+- [Integrations](/docs/guides/integrations) - Set up connected services
+- [Chat Interface](/docs/guides/chat) - Learn effective prompting
+- [HITL](/docs/concepts/hitl) - Understand approval workflows

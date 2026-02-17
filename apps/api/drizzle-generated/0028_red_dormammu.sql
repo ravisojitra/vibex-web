@@ -1,0 +1,1 @@
+ALTER TABLE "subscriptions" DROP COLUMN "dodo_customer_id";

@@ -1,0 +1,12 @@
+{
+  "title": "Self-Hosting",
+  "pages": [
+    "index",
+    "requirements",
+    "docker",
+    "kubernetes",
+    "env-vars",
+    "database",
+    "scaling"
+  ]
+}

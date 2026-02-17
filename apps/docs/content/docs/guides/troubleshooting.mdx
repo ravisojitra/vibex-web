@@ -1,0 +1,414 @@
+---
+title: Troubleshooting
+description: Solutions for common issues you might encounter when using Vibe.
+icon: Bug
+---
+
+# Troubleshooting
+
+This guide covers common issues and their solutions when working with Vibe.
+
+## Preview Issues
+
+### Preview Not Loading
+
+**Symptoms:** Blank preview, loading spinner that never completes
+
+**Solutions:**
+
+1. **Check the dev server:**
+   ```
+   Is the dev server running? If not, start it.
+   ```
+
+2. **Look for build errors:**
+   ```
+   Show me any errors from the dev server
+   ```
+
+3. **Restart the server:**
+   ```
+   Restart the dev server
+   ```
+
+4. **Check for port conflicts:**
+   ```
+   Kill any process using port 3000 and restart
+   ```
+
+### Preview Shows Error
+
+**Symptoms:** Error message in preview instead of your app
+
+**Solutions:**
+
+1. **Read the error message** - Copy it and share with Vibe:
+   ```
+   I'm seeing this error in the preview: [paste error]
+   ```
+
+2. **Check the console:**
+   ```
+   What errors are in the browser console?
+   ```
+
+3. **Check for missing dependencies:**
+   ```
+   Run npm install to ensure all dependencies are installed
+   ```
+
+### Hot Reload Not Working
+
+**Symptoms:** Changes don't appear in preview
+
+**Solutions:**
+
+1. **Hard refresh:**
+   ```
+   Force refresh the preview
+   ```
+
+2. **Clear cache:**
+   ```
+   Clear the Next.js cache and restart
+   ```
+
+3. **Check file watching:**
+   ```
+   The file watcher might be broken. Restart the dev server.
+   ```
+
+## Code Generation Issues
+
+### Generated Code Has Errors
+
+**Symptoms:** TypeScript errors, syntax errors after applying code
+
+**Solutions:**
+
+1. **Share the errors:**
+   ```
+   I'm seeing these TypeScript errors after your changes: [paste errors]
+   ```
+
+2. **Ask for fixes:**
+   ```
+   Fix the type errors in the file you just created
+   ```
+
+3. **Provide more context:**
+   ```
+   The Button component expects these props: [describe props]
+   ```
+
+### Wrong File Modified
+
+**Symptoms:** Vibe edited a different file than intended
+
+**Solutions:**
+
+1. **Be explicit:**
+   ```
+   Edit specifically the file at src/components/Button.tsx, not any other Button files
+   ```
+
+2. **Undo and retry:**
+   ```
+   Undo the last change and edit the correct file
+   ```
+
+### Code Style Mismatch
+
+**Symptoms:** Generated code doesn't match project style
+
+**Solutions:**
+
+1. **Point to examples:**
+   ```
+   Follow the code style in src/components/Card.tsx
+   ```
+
+2. **Specify preferences:**
+   ```
+   Use arrow functions and single quotes
+   ```
+
+## Database Issues
+
+### Connection Failed
+
+**Symptoms:** "Could not connect to database" errors
+
+**Solutions:**
+
+1. **Check environment variables:**
+   ```
+   Verify the Supabase environment variables are set correctly
+   ```
+
+2. **Test connection:**
+   ```
+   Test the database connection
+   ```
+
+3. **Check Supabase status:**
+   ```
+   Is my Supabase project running?
+   ```
+
+### Migration Errors
+
+**Symptoms:** Migration fails to run
+
+**Solutions:**
+
+1. **Check SQL syntax:**
+   ```
+   There's a syntax error in the migration. Can you fix it?
+   ```
+
+2. **Check for conflicts:**
+   ```
+   The migration conflicts with existing schema. Show me the current table structure.
+   ```
+
+3. **Reset and retry:**
+   ```
+   Reset the migration and try again
+   ```
+
+### RLS Blocking Queries
+
+**Symptoms:** Queries return empty results unexpectedly
+
+**Solutions:**
+
+1. **Check RLS policies:**
+   ```
+   What RLS policies are on the posts table?
+   ```
+
+2. **Debug auth:**
+   ```
+   Am I authenticated? What's my user ID?
+   ```
+
+3. **Temporarily disable:**
+   ```
+   Disable RLS on this table for debugging
+   ```
+
+## Terminal Issues
+
+### Command Not Found
+
+**Symptoms:** "command not found" error
+
+**Solutions:**
+
+1. **Install missing tool:**
+   ```
+   Install the missing package globally
+   ```
+
+2. **Use npx:**
+   ```
+   Run it with npx instead
+   ```
+
+3. **Check path:**
+   ```
+   The command might not be in PATH. Try the full path.
+   ```
+
+### Command Hangs
+
+**Symptoms:** Command runs forever without output
+
+**Solutions:**
+
+1. **Stop and diagnose:**
+   ```
+   Stop the running command and tell me what it was doing
+   ```
+
+2. **Check for prompts:**
+   ```
+   The command might be waiting for input. Run it non-interactively.
+   ```
+
+### Permission Denied
+
+**Symptoms:** "Permission denied" error
+
+**Solutions:**
+
+1. **Check permissions:**
+   ```
+   Show me the permissions on that file
+   ```
+
+2. **Run with appropriate access:**
+   ```
+   The file needs write permission. Fix the permissions.
+   ```
+
+## Integration Issues
+
+### API Key Invalid
+
+**Symptoms:** 401 errors from external services
+
+**Solutions:**
+
+1. **Verify the key:**
+   ```
+   Check if the Resend API key is valid
+   ```
+
+2. **Check environment:**
+   ```
+   Is the environment variable set in the current environment?
+   ```
+
+3. **Regenerate key:**
+   ```
+   I need to regenerate the API key. Where do I set the new one?
+   ```
+
+### Rate Limited
+
+**Symptoms:** 429 errors, "too many requests"
+
+**Solutions:**
+
+1. **Add caching:**
+   ```
+   Add caching to reduce API calls
+   ```
+
+2. **Add rate limiting:**
+   ```
+   Implement client-side rate limiting for this integration
+   ```
+
+### Webhook Not Received
+
+**Symptoms:** Webhook endpoint never called
+
+**Solutions:**
+
+1. **Check URL:**
+   ```
+   Verify the webhook URL is correct in the service dashboard
+   ```
+
+2. **Check logs:**
+   ```
+   Check the server logs for incoming webhook requests
+   ```
+
+3. **Test locally:**
+   ```
+   Set up ngrok to test webhooks locally
+   ```
+
+## Build Issues
+
+### Build Fails
+
+**Symptoms:** `npm run build` fails
+
+**Solutions:**
+
+1. **Read the error:**
+   ```
+   Show me the full build error
+   ```
+
+2. **Fix TypeScript:**
+   ```
+   Fix all TypeScript errors blocking the build
+   ```
+
+3. **Check imports:**
+   ```
+   There might be a circular import. Find and fix it.
+   ```
+
+### Build Too Slow
+
+**Symptoms:** Build takes very long
+
+**Solutions:**
+
+1. **Check bundle size:**
+   ```
+   Analyze the bundle and show me what's making it large
+   ```
+
+2. **Optimize imports:**
+   ```
+   Use dynamic imports for heavy components
+   ```
+
+## Git Issues
+
+### Commit Fails
+
+**Symptoms:** Can't commit changes
+
+**Solutions:**
+
+1. **Check for lint errors:**
+   ```
+   Run the linter and fix any errors
+   ```
+
+2. **Check hooks:**
+   ```
+   What pre-commit hooks are configured?
+   ```
+
+### Merge Conflicts
+
+**Symptoms:** Conflicts when pulling/merging
+
+**Solutions:**
+
+1. **Show conflicts:**
+   ```
+   Show me the files with merge conflicts
+   ```
+
+2. **Resolve conflicts:**
+   ```
+   Resolve the merge conflicts in package.json
+   ```
+
+## Getting More Help
+
+### Provide Context
+
+When asking for help, include:
+- The exact error message
+- What you were trying to do
+- What you expected to happen
+
+### Share Logs
+
+```
+Show me the last 50 lines of the server log
+```
+
+### Reproduce the Issue
+
+```
+Walk me through the steps to reproduce this bug
+```
+
+## Next Steps
+
+- [Chat Interface](/docs/guides/chat) - Tips for effective communication
+- [Terminal](/docs/guides/terminal) - Command-line help
+- [Architecture](/docs/concepts/architecture) - Understand how Vibe works

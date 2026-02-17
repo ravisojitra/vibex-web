@@ -1,0 +1,1 @@
+export { assetsRouter } from './routes';

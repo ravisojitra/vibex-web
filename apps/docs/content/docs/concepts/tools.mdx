@@ -1,0 +1,389 @@
+---
+title: Tools
+description: Explore the 45+ built-in tools available to Vibe's AI agents.
+icon: Wrench
+---
+
+# Tools Overview
+
+Tools are the executable capabilities that agents use to build your applications. Vibe includes 45+ built-in tools across several categories.
+
+## Tool Categories
+
+| Category | Tools | Purpose |
+|----------|-------|---------|
+| [File Operations](#file-operations) | 6 | Create, read, edit, delete files |
+| [Search](#search-operations) | 5 | Find files and content |
+| [System](#system-operations) | 4 | Run commands, install packages |
+| [Supabase](#supabase-tools) | 4 | Database and auth management |
+| [HITL](#human-in-the-loop) | 4 | User interaction and input |
+| [Agent](#agent-tools) | 3 | Delegation to other agents |
+| [Design](#design-tools) | 4 | UI and content generation |
+| [Integrations](#integration-tools) | 3 | External service connections |
+
+## File Operations
+
+Tools for managing project files.
+
+### create_file
+
+Creates a new file with the specified content.
+
+```typescript
+create_file({
+  path: "app/dashboard/page.tsx",
+  content: "export default function Dashboard() { ... }"
+})
+```
+
+### edit_file
+
+Modifies an existing file using search and replace.
+
+```typescript
+edit_file({
+  path: "app/layout.tsx",
+  old_string: "export const metadata = {}",
+  new_string: "export const metadata = { title: 'My App' }"
+})
+```
+
+### read_file
+
+Reads the contents of a file.
+
+```typescript
+read_file({
+  path: "package.json"
+})
+```
+
+### delete_file
+
+Removes a file from the project.
+
+```typescript
+delete_file({
+  path: "app/old-page/page.tsx"
+})
+```
+
+### create_multiple_files
+
+Creates multiple files in a single operation.
+
+```typescript
+create_multiple_files({
+  files: [
+    { path: "components/button.tsx", content: "..." },
+    { path: "components/input.tsx", content: "..." }
+  ]
+})
+```
+
+### list_dir
+
+Lists the contents of a directory.
+
+```typescript
+list_dir({
+  path: "components"
+})
+```
+
+## Search Operations
+
+Tools for finding files and content.
+
+### grep_search
+
+Searches file contents using regex patterns.
+
+```typescript
+grep_search({
+  pattern: "useState",
+  path: "components"
+})
+```
+
+### glob_search
+
+Finds files matching a glob pattern.
+
+```typescript
+glob_search({
+  pattern: "**/*.tsx"
+})
+```
+
+### codebase_search
+
+Semantic search across the codebase.
+
+```typescript
+codebase_search({
+  query: "authentication logic"
+})
+```
+
+### web_search
+
+Searches the web for information.
+
+```typescript
+web_search({
+  query: "Next.js 15 server actions best practices"
+})
+```
+
+## System Operations
+
+Tools for system-level tasks.
+
+### bash
+
+Executes shell commands.
+
+```typescript
+bash({
+  command: "git status"
+})
+```
+
+<Callout type="warning">
+Commands run in a sandboxed environment with limited access for security.
+</Callout>
+
+### npm_install
+
+Installs npm packages.
+
+```typescript
+npm_install({
+  packages: ["zod", "@hookform/resolvers"]
+})
+```
+
+### curl
+
+Makes HTTP requests.
+
+```typescript
+curl({
+  url: "https://api.example.com/data",
+  method: "GET"
+})
+```
+
+## Supabase Tools
+
+Tools for database and authentication.
+
+### apply_migration
+
+Applies a SQL migration to the database.
+
+```typescript
+apply_migration({
+  name: "create_users_table",
+  sql: "CREATE TABLE users (...)"
+})
+```
+
+### get_database_schema
+
+Retrieves the current database schema.
+
+```typescript
+get_database_schema()
+// Returns: tables, columns, relationships, RLS policies
+```
+
+### connect_supabase
+
+Initiates Supabase OAuth connection.
+
+```typescript
+connect_supabase()
+// Opens OAuth flow for user
+```
+
+### deploy_edge_function
+
+Deploys a Supabase Edge Function.
+
+```typescript
+deploy_edge_function({
+  name: "send-email",
+  code: "..."
+})
+```
+
+## Human-in-the-Loop
+
+Tools for user interaction.
+
+### ask_user
+
+Requests input or clarification from the user.
+
+```typescript
+ask_user({
+  question: "What color scheme would you prefer?",
+  options: ["Light", "Dark", "System"]
+})
+```
+
+### ask_environmental_variables
+
+Requests environment variable values.
+
+```typescript
+ask_environmental_variables({
+  variables: ["RESEND_API_KEY", "DATABASE_URL"]
+})
+```
+
+### request_setup_integration
+
+Requests the user to set up an integration.
+
+```typescript
+request_setup_integration({
+  integration: "linear",
+  reason: "Need to create issues in Linear"
+})
+```
+
+### request_fulfilled
+
+Signals that the user's request is complete.
+
+```typescript
+request_fulfilled({
+  summary: "Created login page with authentication"
+})
+```
+
+## Agent Tools
+
+Tools for agent delegation.
+
+### use_backend_agent
+
+Delegates database/auth work to the Backend Agent.
+
+```typescript
+use_backend_agent({
+  task: "Create a posts table with user relationship"
+})
+```
+
+### use_search_agent
+
+Delegates codebase exploration to the Search Agent.
+
+```typescript
+use_search_agent({
+  query: "Find all API route handlers"
+})
+```
+
+### search_tools
+
+Discovers available MCP tools.
+
+```typescript
+search_tools({
+  query: "linear issue"
+})
+// Returns: ["linear_create_issue", "linear_get_issue", ...]
+```
+
+## Design Tools
+
+Tools for UI and content generation.
+
+### get_design_system
+
+Extracts design system information from the project.
+
+```typescript
+get_design_system()
+// Returns: colors, typography, spacing, components
+```
+
+### scrape_website_design
+
+Analyzes a website's design for inspiration.
+
+```typescript
+scrape_website_design({
+  url: "https://example.com"
+})
+```
+
+### generate_image
+
+Generates images via AI.
+
+```typescript
+generate_image({
+  prompt: "A modern dashboard illustration"
+})
+```
+
+### generate_prd
+
+Generates a Product Requirements Document.
+
+```typescript
+generate_prd({
+  description: "A task management application"
+})
+```
+
+## Integration Tools
+
+Tools for external services.
+
+### todo_write
+
+Manages a todo list for complex tasks.
+
+```typescript
+todo_write({
+  todos: [
+    { content: "Create user model", status: "pending" },
+    { content: "Add authentication", status: "in_progress" }
+  ]
+})
+```
+
+### update_memory
+
+Persists important context across turns.
+
+```typescript
+update_memory({
+  key: "user_preferences",
+  value: { theme: "dark", language: "typescript" }
+})
+```
+
+### configure_integration
+
+Programmatically configures an integration.
+
+```typescript
+configure_integration({
+  integration: "resend",
+  apiKey: "re_..."
+})
+```
+
+## Related
+
+- [Multi-Agent System](/docs/concepts/agents) - How agents use tools
+- [Context Management](/docs/concepts/context) - Tool execution context
+- [API Reference: Tools](/docs/api-reference/tools) - Complete tool schemas

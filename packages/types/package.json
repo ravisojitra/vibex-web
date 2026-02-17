@@ -1,0 +1,44 @@
+{
+    "name": "@vibex/types",
+    "version": "0.0.1",
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./actions": {
+            "types": "./dist/actions.d.ts",
+            "default": "./dist/actions.js"
+        },
+        "./errors": {
+            "types": "./dist/errors.d.ts",
+            "default": "./dist/errors.js"
+        },
+        "./tools": {
+            "types": "./dist/tools.d.ts",
+            "default": "./dist/tools.js"
+        },
+        "./chat": {
+            "types": "./dist/chat.d.ts",
+            "default": "./dist/chat.js"
+        }
+    },
+    "scripts": {
+        "build": "tsc",
+        "dev": "tsc --watch"
+    },
+    "dependencies": {
+        "zod": "^3.24.1"
+    },
+    "peerDependencies": {
+        "ai": "^6.0.0",
+        "tokenlens": "*"
+    },
+    "devDependencies": {
+        "@repo/typescript-config": "workspace:*",
+        "ai": "^6.0.0",
+        "tokenlens": "*",
+        "typescript": "^5.8.3"
+    }
+}

@@ -1,0 +1,349 @@
+---
+title: Terminal
+description: Run shell commands, manage packages, and control your development environment through Vibe's integrated terminal.
+icon: Terminal
+---
+
+# Terminal
+
+Vibe includes an integrated terminal for running shell commands. You can execute commands directly or ask the AI to run them for you.
+
+## Running Commands
+
+### Through Chat
+
+Ask Vibe to run commands in natural language:
+
+```
+Run npm install
+```
+
+```
+Start the development server
+```
+
+```
+Run the tests for the auth module
+```
+
+### Command Output
+
+When commands run, you'll see:
+- The command being executed
+- Real-time output as it runs
+- Exit status (success/failure)
+- Any errors or warnings
+
+## Package Management
+
+### Installing Dependencies
+
+```
+Install the recharts library for data visualization
+```
+
+```
+Add zod and @hookform/resolvers for form validation
+```
+
+Vibe automatically detects your package manager:
+
+| Project Has | Uses |
+|-------------|------|
+| `bun.lockb` | bun |
+| `pnpm-lock.yaml` | pnpm |
+| `yarn.lock` | yarn |
+| `package-lock.json` | npm |
+
+### Updating Packages
+
+```
+Update all dependencies to their latest versions
+```
+
+```
+Upgrade next to version 15
+```
+
+### Removing Packages
+
+```
+Remove the lodash package, we're not using it anymore
+```
+
+## Development Server
+
+### Starting the Server
+
+```
+Start the dev server
+```
+
+Vibe runs the appropriate command for your framework:
+
+| Framework | Command |
+|-----------|---------|
+| Next.js | `npm run dev` |
+| Vite | `npm run dev` |
+| Expo | `npm start` |
+| Custom | Your `dev` script |
+
+### Stopping the Server
+
+```
+Stop the dev server
+```
+
+### Restarting
+
+```
+Restart the dev server
+```
+
+Useful when you've changed configuration or environment variables.
+
+## Build Commands
+
+### Production Builds
+
+```
+Build the app for production
+```
+
+```
+Run the build and show me any errors
+```
+
+### Type Checking
+
+```
+Run TypeScript type checking
+```
+
+```
+Check for type errors in the project
+```
+
+### Linting
+
+```
+Run the linter and fix any auto-fixable issues
+```
+
+```
+Run eslint on the src directory
+```
+
+## Testing
+
+### Running Tests
+
+```
+Run all tests
+```
+
+```
+Run tests for the Button component
+```
+
+```
+Run tests in watch mode
+```
+
+### Test Output
+
+Vibe shows test results including:
+- Passed/failed test counts
+- Failed test details
+- Coverage information (if configured)
+
+### Debugging Test Failures
+
+```
+The login test is failing. Here's the error: [paste error]. Help me fix it.
+```
+
+## Git Operations
+
+### Status and Diffs
+
+```
+Show me the git status
+```
+
+```
+What files have changed since the last commit?
+```
+
+### Committing
+
+```
+Commit the current changes with a descriptive message
+```
+
+```
+Add all changed files and commit with message "Add user authentication"
+```
+
+<Callout type="info">
+Vibe generates meaningful commit messages based on the changes, or you can specify your own.
+</Callout>
+
+### Branching
+
+```
+Create a new branch called feature/user-profile
+```
+
+```
+Switch to the main branch
+```
+
+### Pushing
+
+```
+Push the current branch to origin
+```
+
+## Database Commands
+
+### Migrations
+
+```
+Run database migrations
+```
+
+```
+Generate a migration for the schema changes
+```
+
+### Seeding
+
+```
+Run the database seed script
+```
+
+### Introspection
+
+```
+Pull the database schema from Supabase
+```
+
+## Environment Variables
+
+### Checking Values
+
+```
+What environment variables are set?
+```
+
+### Adding Variables
+
+```
+Add STRIPE_SECRET_KEY to the environment
+```
+
+<Callout type="warning">
+Never paste secret keys directly in chat. Use the environment variable panel or .env files.
+</Callout>
+
+## Common Workflows
+
+### Fresh Setup
+
+```
+Install dependencies and start the dev server
+```
+
+### Before Committing
+
+```
+Run the linter, type checker, and tests
+```
+
+### Deploying
+
+```
+Build for production and show me any warnings
+```
+
+## Long-Running Commands
+
+Some commands run continuously (like dev servers). Vibe handles these by:
+
+1. Running in the background
+2. Showing output in real-time
+3. Allowing you to stop when needed
+
+### Managing Background Processes
+
+```
+Stop all running processes
+```
+
+```
+Restart the background tasks
+```
+
+## Error Handling
+
+### Command Failures
+
+When a command fails, Vibe:
+1. Shows the error output
+2. Explains what went wrong
+3. Suggests fixes
+
+### Common Errors
+
+**Missing dependencies:**
+```
+Command failed: "next: command not found"
+```
+
+Vibe will suggest: "Let me install the missing dependencies first."
+
+**Port in use:**
+```
+Error: Port 3000 is already in use
+```
+
+Vibe can find an alternative port or kill the blocking process.
+
+## Tips
+
+### Be Specific About Commands
+
+```
+Run npm test -- --coverage --watchAll=false
+```
+
+### Chain Commands
+
+```
+Run the linter, then if it passes, run the tests
+```
+
+### Use Output in Context
+
+```
+The build command shows warnings about unused imports. Can you fix those?
+```
+
+## Security
+
+<Callout type="warning">
+Vibe will ask for confirmation before running potentially destructive commands like `rm -rf` or database drops.
+</Callout>
+
+Dangerous commands require explicit approval:
+- Deleting files or directories
+- Dropping databases
+- Force pushing to git
+- System-level operations
+
+## Next Steps
+
+- [Chat Interface](/docs/guides/chat) - More about interacting with Vibe
+- [Supabase](/docs/guides/supabase) - Database commands and migrations
+- [Troubleshooting](/docs/guides/troubleshooting) - Fixing common issues

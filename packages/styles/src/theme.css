@@ -1,0 +1,106 @@
+/* Shared theme variables for Vibe apps */
+
+:root {
+  --radius: 12px;
+
+  /* Light theme - Warm cream/beige tones */
+  --background: #f8f7f4;
+  --foreground: #1a1914;
+  --card: #ffffff;
+  --card-foreground: #2c2b26;
+  --popover: #ffffff;
+  --popover-foreground: #2c2b26;
+  --primary: #2c2b26;
+  --primary-foreground: #faf9f6;
+  --secondary: #f0efe9;
+  --secondary-foreground: #3d3c35;
+  --muted: #efeee8;
+  --muted-foreground: #6b6a62;
+  --accent: #e8e7e0;
+  --accent-foreground: #2c2b26;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #d8d6ce;
+  --input: #d8d6ce;
+  --ring: #8a877d;
+  --brand: #3b94f0;
+  --brand-foreground: #ffffff;
+  --text-info: #2563eb;
+  --select-background: #e8e7e0;
+
+  /* Chart colors - Light */
+  --chart-1: #3b82f6;
+  --chart-2: #22c55e;
+  --chart-3: #f59e0b;
+  --chart-4: #ef4444;
+  --chart-5: #8b5cf6;
+
+  /* Sidebar - Light (warm tones) */
+  --sidebar: #f3f2ed;
+  --sidebar-foreground: #2c2b26;
+  --sidebar-primary: #2c2b26;
+  --sidebar-primary-foreground: #faf9f6;
+  --sidebar-accent: #e8e7e0;
+  --sidebar-accent-foreground: #2c2b26;
+  --sidebar-border: #d8d6ce;
+  --sidebar-ring: #8a877d;
+  --home-bg: #2c2b26;
+
+  /* GitHub Integration Colors - Light */
+  --github-success: #16a34a;
+  --github-success-foreground: #ffffff;
+  --github-warning: #d97706;
+  --github-warning-foreground: #ffffff;
+  --github-info: #2563eb;
+  --github-info-foreground: #ffffff;
+  --github-panel-bg: #ffffff;
+  --github-panel-border: #d8d6ce;
+  --github-commit-bg: #f3f2ed;
+}
+
+.dark {
+  --background: #000;
+  --foreground: #fafaf9;
+  --card: #0c0a09;
+  --card-foreground: #fafaf9;
+  --popover: #0c0a09;
+  --popover-foreground: #fafaf9;
+  --primary: #fafaf9;
+  --primary-foreground: #1c1917;
+  --secondary: #292524;
+  --secondary-foreground: #fafaf9;
+  --muted: #292524;
+  --muted-foreground: #a6a09b;
+  --accent: #292524;
+  --accent-foreground: #fafaf9;
+  --destructive: #82181a;
+  --destructive-foreground: #fb2c36;
+  --border: #292524;
+  --input: #292524;
+  --ring: #79716b;
+  --text-info: #93c5fd;
+  --select-background: #3a3930;
+
+  /* Chart colors - Dark */
+  --chart-1: #1447e6;
+  --chart-2: #00bb7f;
+  --chart-3: #f99c00;
+  --chart-4: #ac4bff;
+  --chart-5: #ff2357;
+
+  /* Sidebar - Dark */
+  --sidebar: #1c1917;
+  --sidebar-foreground: #fafaf9;
+  --sidebar-primary: #1447e6;
+  --sidebar-primary-foreground: #fafaf9;
+  --sidebar-accent: #292524;
+  --sidebar-accent-foreground: #fafaf9;
+  --sidebar-border: #292524;
+  --sidebar-ring: #79716b;
+  --home-bg: #c1c1bf;
+
+  /* Scrollbar */
+  --scrollbar-thumb: var(--border);
+  --scrollbar-thumb-hover: var(--ring);
+  --scrollbar-track: transparent;
+}

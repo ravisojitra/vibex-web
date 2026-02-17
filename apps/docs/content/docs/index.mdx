@@ -1,0 +1,117 @@
+---
+title: Welcome
+description: Welcome to Vibe - an open-source AI coding platform that generates complete, production-ready applications from natural language.
+icon: Book
+---
+
+# Welcome to Vibe
+
+Vibe is an open-source AI coding platform that helps you build complete, production-ready applications. Unlike traditional code assistants that suggest snippets, Vibe builds entire features with database schemas, API routes, and beautiful UIs.
+
+<Callout type="info">
+Vibe uses a multi-agent architecture with specialized agents for frontend, backend, and codebase exploration.
+</Callout>
+
+## What is Vibe?
+
+Vibe transforms natural language into working applications. Simply describe what you want to build, and Vibe will:
+
+- **Generate complete codebases** - Not just snippets, but full applications with proper structure
+- **Set up databases** - Create schemas, migrations, and Row Level Security policies via Supabase
+- **Build beautiful UIs** - Using Next.js, React, Tailwind CSS, and shadcn/ui
+- **Handle integrations** - Connect to services like Resend, Linear, Notion, and more
+- **Deploy your app** - Push to GitHub and deploy to Vercel
+
+## Key Features
+
+### Multi-Agent System
+
+Vibe uses specialized agents that work together:
+
+| Agent | Responsibility |
+|-------|---------------|
+| **Coder Agent** | UI components, pages, styling, client-side logic |
+| **Backend Agent** | Database schemas, migrations, auth, edge functions |
+| **Search Agent** | Codebase exploration, dependency tracing |
+
+### 45+ Built-in Tools
+
+From file operations to web search, Vibe comes with a comprehensive toolkit:
+
+- **File Operations** - `create_file`, `edit_file`, `read_file`, `delete_file`
+- **Search** - `grep_search`, `glob_search`, `codebase_search`, `web_search`
+- **Development** - `bash`, `npm_install`, `curl`
+- **Supabase** - `apply_migration`, `get_database_schema`, `deploy_edge_function`
+
+### 8 Integrations
+
+Connect your favorite services:
+
+- **Email**: Resend
+- **Payments**: Dodo Payments
+- **AI**: OpenAI, Anthropic
+- **Productivity**: Linear, Notion
+- **Web Scraping**: Firecrawl
+
+### MCP Support
+
+Extend Vibe's capabilities through the Model Context Protocol (MCP) for custom tool discovery and integration.
+
+## Quick Links
+
+<Steps>
+  <Step title="Quick Start">
+    Get up and running in 5 minutes. [Read the Quick Start guide](/docs/getting-started/quickstart)
+  </Step>
+  <Step title="Self-Hosting">
+    Deploy Vibe on your own infrastructure. [View deployment options](/docs/self-hosting/docker)
+  </Step>
+  <Step title="API Reference">
+    Explore the REST and WebSocket APIs. [Browse the API docs](/docs/api-reference)
+  </Step>
+  <Step title="Contributing">
+    Help improve Vibe. [Read the contributing guide](/docs/contributing)
+  </Step>
+</Steps>
+
+## Architecture Overview
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                        User Interface                        │
+│                    (Next.js Web App)                         │
+└─────────────────────────────┬───────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                         API Layer                            │
+│                     (Hono Backend)                           │
+├─────────────────────────────────────────────────────────────┤
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐         │
+│  │   Coder     │  │  Backend    │  │   Search    │         │
+│  │   Agent     │  │   Agent     │  │   Agent     │         │
+│  └─────────────┘  └─────────────┘  └─────────────┘         │
+├─────────────────────────────────────────────────────────────┤
+│                     Tools & Integrations                     │
+│  ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐   │
+│  │ Files  │ │ Search │ │Supabase│ │  MCP   │ │  HITL  │   │
+│  └────────┘ └────────┘ └────────┘ └────────┘ └────────┘   │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    External Services                         │
+│  PostgreSQL • Redis • Supabase • GitHub • Vercel            │
+└─────────────────────────────────────────────────────────────┘
+```
+
+## Open Source
+
+Vibe is completely open source under the MIT license. You can:
+
+- Self-host on your own infrastructure
+- Customize agents and tools
+- Add new integrations
+- Contribute to the project
+
+Check out the [GitHub repository](https://github.com/vibex/vibe) to get started.

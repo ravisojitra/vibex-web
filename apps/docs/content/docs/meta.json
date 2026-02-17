@@ -1,0 +1,29 @@
+{
+  "title": "Documentation",
+  "pages": [
+    "---Get Started---",
+    "index",
+    "getting-started/quickstart",
+    "getting-started/installation",
+    "---Basics---",
+    "guides/chat",
+    "guides/code-generation",
+    "guides/preview",
+    "guides/terminal",
+    "guides/supabase",
+    "guides/integrations",
+    "guides/skills",
+    "---Concepts---",
+    "concepts/architecture",
+    "concepts/agents",
+    "concepts/tools",
+    "concepts/hitl",
+    "---Self-Hosting---",
+    "self-hosting/docker",
+    "self-hosting/env-vars",
+    "---Community & Support---",
+    "contributing/index",
+    "guides/troubleshooting",
+    "reference/glossary"
+  ]
+}

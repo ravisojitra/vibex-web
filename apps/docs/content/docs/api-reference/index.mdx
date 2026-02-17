@@ -1,0 +1,80 @@
+---
+title: API Reference
+description: Complete reference for Vibe's REST and WebSocket APIs.
+---
+
+# API Reference
+
+This section documents Vibe's APIs for developers building integrations or extending the platform.
+
+## Base URL
+
+```
+http://localhost:3001
+```
+
+For production deployments, replace with your API domain.
+
+## Authentication
+
+Most endpoints require authentication via session cookies. Sign in through the web interface to establish a session.
+
+## Endpoints
+
+| Section | Description |
+|---------|-------------|
+| [Chat API](/docs/api-reference/chat) | Send messages and stream responses |
+| [Projects API](/docs/api-reference/projects) | Manage projects |
+| [Connections API](/docs/api-reference/connections) | Manage integrations |
+| [Tools](/docs/api-reference/tools) | Tool schemas and specifications |
+
+## Response Format
+
+All API responses follow this structure:
+
+```json
+{
+  "success": true,
+  "data": { ... }
+}
+```
+
+Error responses:
+
+```json
+{
+  "success": false,
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "Human-readable message"
+  }
+}
+```
+
+## Streaming
+
+Chat endpoints use Server-Sent Events (SSE) for streaming responses:
+
+```typescript
+const eventSource = new EventSource('/api/agent/stream');
+
+eventSource.onmessage = (event) => {
+  const data = JSON.parse(event.data);
+  console.log(data);
+};
+```
+
+## Rate Limiting
+
+API requests are rate limited:
+
+- **Authenticated**: 100 requests/minute
+- **Streaming**: 10 concurrent connections
+
+Rate limit headers are included in responses:
+
+```
+X-RateLimit-Limit: 100
+X-RateLimit-Remaining: 95
+X-RateLimit-Reset: 1640995200
+```

@@ -1,0 +1,353 @@
+---
+title: Databases
+description: Build full-stack applications with Supabase for database, authentication, storage, and edge functions.
+icon: Database
+---
+
+# Supabase Integration
+
+Vibe has deep integration with Supabase, enabling you to build complete applications with database, authentication, file storage, and serverless functions through natural language.
+
+## Getting Connected
+
+### Setting Up Supabase
+
+To connect your Supabase project:
+
+1. Go to your Supabase dashboard
+2. Copy your project URL and anon key
+3. Add them to your environment variables:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=your-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+```
+
+<Callout type="info">
+Vibe can help you set up the Supabase client and configure authentication automatically.
+</Callout>
+
+## Database Operations
+
+### Creating Tables
+
+Describe your data model in plain English:
+
+```
+Create a posts table with title, content, author_id (references users), and timestamps
+```
+
+Vibe will:
+1. Generate the SQL migration
+2. Add proper indexes
+3. Set up foreign key relationships
+4. Create TypeScript types
+
+### Schema Design
+
+Ask for schema recommendations:
+
+```
+Design a database schema for an e-commerce platform with products, categories, orders, and customers
+```
+
+### Modifying Tables
+
+```
+Add a published boolean column to the posts table with default false
+```
+
+```
+Add a unique index on the email column in the users table
+```
+
+## Querying Data
+
+### Select Queries
+
+```
+Fetch all published posts with their author information
+```
+
+```typescript
+const { data: posts } = await supabase
+  .from('posts')
+  .select('*, author:users(name, avatar)')
+  .eq('published', true)
+  .order('created_at', { ascending: false })
+```
+
+### Insert Operations
+
+```
+Create a new post with title "Hello World" for the current user
+```
+
+### Updates
+
+```
+Update the post status to published when the user clicks publish
+```
+
+### Deletes
+
+```
+Implement soft delete for posts by setting deleted_at timestamp
+```
+
+## Row Level Security (RLS)
+
+### Understanding RLS
+
+RLS policies control who can access what data. Vibe helps you write secure policies:
+
+```
+Add RLS policies so users can only see their own posts, but admins can see all posts
+```
+
+### Common Patterns
+
+**Users can read their own data:**
+```sql
+CREATE POLICY "Users can view own posts"
+ON posts FOR SELECT
+USING (auth.uid() = author_id);
+```
+
+**Anyone can read public data:**
+```sql
+CREATE POLICY "Public posts are viewable by everyone"
+ON posts FOR SELECT
+USING (published = true);
+```
+
+**Only owners can update:**
+```sql
+CREATE POLICY "Users can update own posts"
+ON posts FOR UPDATE
+USING (auth.uid() = author_id);
+```
+
+<Callout type="warning">
+Always enable RLS on tables that contain user data. Vibe will remind you if RLS is disabled on sensitive tables.
+</Callout>
+
+## Authentication
+
+### Setting Up Auth
+
+```
+Set up email/password authentication with Supabase
+```
+
+Vibe will create:
+- Login and signup pages
+- Auth context/hooks
+- Protected route handling
+- Session management
+
+### OAuth Providers
+
+```
+Add Google OAuth login
+```
+
+### Auth Helpers
+
+```
+Create a useAuth hook that provides the current user and login/logout functions
+```
+
+### Protected Routes
+
+```
+Make the /dashboard route require authentication, redirect to /login if not logged in
+```
+
+## Migrations
+
+### Creating Migrations
+
+```
+Generate a migration to add a comments table that references posts
+```
+
+### Running Migrations
+
+```
+Run the pending database migrations
+```
+
+### Migration History
+
+```
+Show me the migration history for this project
+```
+
+## TypeScript Types
+
+### Auto-Generated Types
+
+```
+Generate TypeScript types from the database schema
+```
+
+This creates typed interfaces matching your tables:
+
+```typescript
+export interface Post {
+  id: string
+  title: string
+  content: string
+  author_id: string
+  published: boolean
+  created_at: string
+  updated_at: string
+}
+```
+
+### Using Types
+
+```
+Update the API route to use the generated Post type
+```
+
+## Storage
+
+### Setting Up Buckets
+
+```
+Create a storage bucket for user avatars with public access
+```
+
+### Uploading Files
+
+```
+Add an avatar upload component that saves to Supabase storage
+```
+
+### Accessing Files
+
+```
+Display user avatars from the storage bucket
+```
+
+### Storage Policies
+
+```
+Add a policy so users can only upload to their own folder in the avatars bucket
+```
+
+## Edge Functions
+
+### Creating Functions
+
+```
+Create a Supabase edge function to send a welcome email when a user signs up
+```
+
+### Deploying Functions
+
+```
+Deploy the edge functions to Supabase
+```
+
+### Invoking Functions
+
+```
+Call the welcome-email edge function from the signup handler
+```
+
+## Realtime
+
+### Subscriptions
+
+```
+Subscribe to new posts and update the UI in realtime
+```
+
+```typescript
+supabase
+  .channel('posts')
+  .on('postgres_changes', {
+    event: 'INSERT',
+    schema: 'public',
+    table: 'posts'
+  }, (payload) => {
+    // Handle new post
+  })
+  .subscribe()
+```
+
+### Presence
+
+```
+Add a "who's online" indicator using Supabase presence
+```
+
+## Common Patterns
+
+### CRUD API
+
+```
+Create complete CRUD API routes for the posts table with proper error handling and validation
+```
+
+### Pagination
+
+```
+Add cursor-based pagination to the posts list
+```
+
+### Search
+
+```
+Add full-text search for posts using Supabase's built-in search
+```
+
+### Joins and Relations
+
+```
+Fetch posts with comments count and last commenter info
+```
+
+## Security Best Practices
+
+### Service Role Key
+
+<Callout type="warning">
+The service role key bypasses RLS. Only use it in server-side code, never expose it to the client.
+</Callout>
+
+### Input Validation
+
+```
+Add input validation before inserting into the database
+```
+
+### Rate Limiting
+
+```
+Add rate limiting to the API routes to prevent abuse
+```
+
+## Debugging
+
+### Query Logging
+
+```
+Log all Supabase queries in development mode
+```
+
+### Error Handling
+
+```
+Add proper error handling for database operations with user-friendly messages
+```
+
+## Next Steps
+
+- [Integrations Overview](/docs/guides/integrations) - Connect other services
+- [Code Generation](/docs/guides/code-generation) - Build features faster
+- [Architecture](/docs/concepts/architecture) - Understand how Vibe works with databases

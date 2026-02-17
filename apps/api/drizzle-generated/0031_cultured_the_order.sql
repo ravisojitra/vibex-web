@@ -1,0 +1,1 @@
+ALTER TABLE "projects" ADD COLUMN "relace_repo_id" text;

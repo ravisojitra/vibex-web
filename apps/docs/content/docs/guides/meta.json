@@ -1,0 +1,14 @@
+{
+  "title": "Guides",
+  "pages": [
+    "index",
+    "chat",
+    "code-generation",
+    "preview",
+    "terminal",
+    "supabase",
+    "integrations",
+    "skills",
+    "troubleshooting"
+  ]
+}

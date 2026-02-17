@@ -1,0 +1,30 @@
+{
+    "name": "@vibex/constants",
+    "version": "0.0.1",
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./actions": {
+            "types": "./dist/actions.d.ts",
+            "default": "./dist/actions.js"
+        },
+        "./platforms": {
+            "types": "./dist/platforms.d.ts",
+            "default": "./dist/platforms.js"
+        }
+    },
+    "scripts": {
+        "build": "tsc",
+        "dev": "tsc --watch"
+    },
+    "dependencies": {
+        "@vibex/types": "workspace:*"
+    },
+    "devDependencies": {
+        "@repo/typescript-config": "workspace:*",
+        "typescript": "^5.8.3"
+    }
+}

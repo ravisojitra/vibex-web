@@ -1,0 +1,240 @@
+@import "tailwindcss";
+@import "fumadocs-ui/style.css";
+@import "@repo/styles/theme.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-home-bg: var(--home-bg);
+  --color-text-info: var(--text-info);
+  --color-select-background: var(--select-background);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0px);
+}
+
+/* Fumadocs theme overrides */
+:root {
+  --fd-background: var(--background);
+  --fd-foreground: var(--foreground);
+  --fd-card: var(--card);
+  --fd-card-foreground: var(--card-foreground);
+  --fd-popover: var(--popover);
+  --fd-popover-foreground: var(--popover-foreground);
+  --fd-primary: var(--primary);
+  --fd-primary-foreground: var(--primary-foreground);
+  --fd-secondary: var(--secondary);
+  --fd-secondary-foreground: var(--secondary-foreground);
+  --fd-muted: var(--muted);
+  --fd-muted-foreground: var(--muted-foreground);
+  --fd-accent: var(--accent);
+  --fd-accent-foreground: var(--accent-foreground);
+  --fd-border: var(--border);
+  --fd-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Enhanced Fumadocs component styles */
+@layer components {
+
+  /* Sidebar styling */
+  [data-fd-sidebar] {
+    @apply border-r border-border/50;
+  }
+
+  /* Sidebar items */
+  [data-fd-sidebar] a {
+    @apply rounded-lg transition-colors duration-150;
+  }
+
+  [data-fd-sidebar] a:hover {
+    @apply bg-accent/50;
+  }
+
+  [data-fd-sidebar] a[data-active="true"] {
+    @apply bg-accent text-accent-foreground font-medium;
+  }
+
+  /* Sidebar separator styling */
+  [data-fd-sidebar] [role="separator"] {
+    @apply text-xs font-semibold uppercase tracking-wider text-muted-foreground/70 mt-6 mb-2 px-3;
+  }
+
+  /* Code block enhancements */
+  figure[data-rehype-pretty-code-figure] {
+    @apply relative my-6 overflow-hidden rounded-lg border border-border bg-secondary/30;
+  }
+
+  figure[data-rehype-pretty-code-figure] pre {
+    @apply bg-transparent py-4 text-sm;
+  }
+
+  figure[data-rehype-pretty-code-figure] code {
+    @apply grid;
+  }
+
+  figure[data-rehype-pretty-code-figure] [data-line] {
+    @apply px-4 border-l-2 border-transparent;
+  }
+
+  figure[data-rehype-pretty-code-figure] [data-highlighted-line] {
+    @apply bg-accent/40 border-l-brand;
+  }
+
+  /* Code block header/title */
+  figure[data-rehype-pretty-code-figure] figcaption {
+    @apply border-b border-border bg-muted/50 px-4 py-2 text-xs font-medium text-muted-foreground;
+  }
+
+  /* Plain pre > code blocks (not syntax highlighted) */
+  pre:not([data-rehype-pretty-code-fragment]) {
+    @apply my-6 overflow-hidden rounded-lg border border-border bg-muted/50 p-4;
+  }
+
+  pre:not([data-rehype-pretty-code-fragment]) code {
+    @apply block font-mono text-sm text-foreground leading-relaxed whitespace-pre-wrap break-words;
+    /* Override prose code styling for code inside pre */
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* Override fumadocs prose code styling inside pre blocks */
+  .prose pre code,
+  .prose :where(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    font-size: inherit !important;
+  }
+
+  /* Inline code */
+  :not(pre)>code {
+    @apply rounded-md bg-muted px-1.5 py-0.5 text-[0.875em] font-medium;
+  }
+
+  /* Table styling */
+  .prose table {
+    @apply w-full text-sm;
+  }
+
+  .prose thead {
+    @apply border-b border-border;
+  }
+
+  .prose th {
+    @apply px-4 py-3 text-left font-semibold text-foreground;
+  }
+
+  .prose td {
+    @apply px-4 py-3 text-muted-foreground;
+  }
+
+  .prose tbody tr {
+    @apply border-b border-border/50 transition-colors;
+  }
+
+  .prose tbody tr:hover {
+    @apply bg-muted/30;
+  }
+
+  .prose tbody tr:last-child {
+    @apply border-b-0;
+  }
+
+  /* Links */
+  .prose a {
+    @apply text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground;
+  }
+
+  /* Blockquote */
+  .prose blockquote {
+    @apply border-l-2 border-brand pl-4 italic text-muted-foreground;
+  }
+
+  /* TOC styling */
+  [data-fd-toc] {
+    @apply text-sm;
+  }
+
+  [data-fd-toc] a {
+    @apply text-muted-foreground transition-colors hover:text-foreground;
+  }
+
+  [data-fd-toc] a[data-active="true"] {
+    @apply text-foreground font-medium;
+  }
+
+  /* Search dialog */
+  [data-fd-search] {
+    @apply rounded-xl border-border bg-background/95 backdrop-blur-sm;
+  }
+
+  /* Page navigation */
+  [data-fd-footer-nav] a {
+    @apply rounded-lg border border-border p-4 transition-all hover:border-foreground/20 hover:bg-accent/50;
+  }
+
+  /* Callout styling improvements */
+  .fd-callout {
+    @apply rounded-lg border p-4;
+  }
+
+  /* Hide scrollbar on code blocks */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

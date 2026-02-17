@@ -1,0 +1,1 @@
+ALTER TABLE "projects" ADD COLUMN "is_requirement_generated" boolean DEFAULT false NOT NULL;

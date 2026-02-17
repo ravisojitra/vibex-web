@@ -1,0 +1,177 @@
+---
+title: Glossary
+description: Key terms and definitions used throughout Vibe documentation.
+icon: BookOpen
+---
+
+# Glossary
+
+Key terms and definitions used throughout Vibe and this documentation.
+
+## A
+
+### Agent
+
+An AI-powered component specialized for a specific type of task. Vibe has three agents: Coder, Backend, and Search. Agents use tools to accomplish tasks and can delegate to each other.
+
+### API Key
+
+A secret token used to authenticate with external services. Vibe supports API key authentication for integrations like Resend, OpenAI, and Anthropic.
+
+## B
+
+### Backend Agent
+
+The agent responsible for database schemas, migrations, authentication, and server-side logic. Primarily works with Supabase.
+
+### Better Auth
+
+The authentication library used by Vibe for user management, sessions, and OAuth.
+
+## C
+
+### Coder Agent
+
+The primary agent that handles UI development, components, styling, and client-side logic. Uses tools to create and edit files.
+
+### Context
+
+The information available to agents during execution, including conversation history, project files, and user preferences. Vibe manages context to stay within token limits.
+
+### Context Slot
+
+A section of the prompt that injects specific information like platform details, integrations, or relevant files.
+
+## D
+
+### Drizzle ORM
+
+The TypeScript ORM used by Vibe for database operations. Provides type-safe queries and migrations.
+
+## E
+
+### Edge Function
+
+A serverless function that runs on Supabase's edge network. Deployed via the Backend Agent.
+
+## F
+
+### Fumadocs
+
+The documentation framework used to build this documentation site. Based on Next.js.
+
+## G
+
+### Glob Pattern
+
+A pattern syntax for matching file paths, like `**/*.tsx` for all TypeScript React files.
+
+## H
+
+### HITL (Human-in-the-Loop)
+
+A pattern where agents pause execution to request user input. Used for environment variables, integration setup, and clarification.
+
+### Hono
+
+The lightweight web framework used for Vibe's API backend.
+
+## I
+
+### Integration
+
+A connection to an external service. Can be OAuth-based (Linear, Notion) or API key-based (Resend, OpenAI).
+
+## M
+
+### MCP (Model Context Protocol)
+
+A protocol for AI tool discovery and execution. Allows Vibe to connect to external tool providers like Linear and Notion.
+
+### Migration
+
+A SQL script that modifies the database schema. Created and applied by the Backend Agent.
+
+### Monorepo
+
+A repository containing multiple related projects. Vibe is a monorepo with `apps/api`, `apps/web`, and shared packages.
+
+## O
+
+### OAuth
+
+An authentication protocol used for connecting to external services like GitHub, Supabase, and Vercel.
+
+## P
+
+### Project
+
+A Vibe workspace containing generated code, conversation history, and configuration. Each project has its own sandbox environment.
+
+### Prompt
+
+The instructions and context sent to an AI model. Vibe constructs prompts from system instructions, context, and user messages.
+
+## R
+
+### RLS (Row Level Security)
+
+PostgreSQL security feature that restricts data access at the row level. Configured by the Backend Agent for Supabase tables.
+
+## S
+
+### Sandbox
+
+An isolated environment where generated code runs. Each project has its own sandbox.
+
+### Search Agent
+
+The agent optimized for fast codebase exploration. Uses search tools to understand existing code.
+
+### shadcn/ui
+
+The component library used for UI generation. Provides accessible, customizable React components.
+
+### Streaming
+
+Real-time delivery of agent responses. Vibe uses Server-Sent Events (SSE) to stream responses to the frontend.
+
+### Supabase
+
+The backend-as-a-service platform used for databases, authentication, and edge functions.
+
+## T
+
+### Tool
+
+An executable capability available to agents. Examples: `create_file`, `edit_file`, `bash`, `npm_install`.
+
+### Tool Call
+
+An agent's request to execute a tool with specific parameters.
+
+### Turbo
+
+The build system used to manage Vibe's monorepo. Orchestrates builds across apps and packages.
+
+### Turbopack
+
+The Rust-based bundler used by Next.js for fast development builds.
+
+## U
+
+### Usage Store
+
+A component that tracks token usage per agent and model for cost monitoring.
+
+## V
+
+### Vercel
+
+The platform used for deploying generated applications.
+
+## Z
+
+### Zustand
+
+The state management library used in Vibe's frontend for managing application state.

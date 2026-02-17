@@ -1,0 +1,175 @@
+---
+title: Architecture
+description: Understand how Vibe's components work together to generate complete applications.
+icon: Blocks
+---
+
+# Architecture Overview
+
+Vibe is a monorepo containing multiple applications and packages that work together to provide an AI-powered coding experience.
+
+## System Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                          Frontend                                │
+│                      apps/web (Next.js 15)                       │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐        │
+│  │   Chat   │  │  Preview │  │  Files   │  │ Settings │        │
+│  │ Interface│  │  Panel   │  │  Panel   │  │  Panel   │        │
+│  └──────────┘  └──────────┘  └──────────┘  └──────────┘        │
+└───────────────────────────┬─────────────────────────────────────┘
+                            │ HTTP/SSE
+                            ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                           Backend                                │
+│                      apps/api (Hono)                             │
+│  ┌──────────────────────────────────────────────────────────┐   │
+│  │                    Agent Orchestration                    │   │
+│  │  ┌────────────┐  ┌────────────┐  ┌────────────┐         │   │
+│  │  │   Coder    │  │  Backend   │  │   Search   │         │   │
+│  │  │   Agent    │  │   Agent    │  │   Agent    │         │   │
+│  │  └─────┬──────┘  └─────┬──────┘  └─────┬──────┘         │   │
+│  │        │               │               │                 │   │
+│  │        └───────────────┼───────────────┘                 │   │
+│  │                        ▼                                 │   │
+│  │  ┌──────────────────────────────────────────────────┐   │   │
+│  │  │                   Tools Layer                     │   │   │
+│  │  │  Files │ Search │ Bash │ Supabase │ MCP │ HITL   │   │   │
+│  │  └──────────────────────────────────────────────────┘   │   │
+│  └──────────────────────────────────────────────────────────┘   │
+└───────────────────────────┬─────────────────────────────────────┘
+                            │
+                            ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                      External Services                           │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐        │
+│  │PostgreSQL│  │  Redis   │  │ Supabase │  │  GitHub  │        │
+│  └──────────┘  └──────────┘  └──────────┘  └──────────┘        │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+## Core Components
+
+### Frontend (apps/web)
+
+The web application built with Next.js 15 and React 19.
+
+| Component | Purpose |
+|-----------|---------|
+| Chat Interface | Main interaction point with AI agents |
+| Preview Panel | Real-time preview of generated code |
+| File Panel | View and manage generated files |
+| Integration Panel | Configure connections to external services |
+
+**Key Technologies:**
+- Next.js 15 with Turbopack
+- React 19
+- Tailwind CSS 4
+- shadcn/ui components
+- Zustand for state management
+
+### Backend (apps/api)
+
+The API server built with Hono, handling all agent orchestration and tool execution.
+
+| Module | Purpose |
+|--------|---------|
+| Agents | Specialized AI agents (Coder, Backend, Search) |
+| Tools | Executable capabilities (file ops, search, etc.) |
+| Context | Conversation and file context management |
+| Integrations | OAuth and API key connections |
+
+**Key Technologies:**
+- Hono web framework
+- Drizzle ORM
+- AI SDK (Anthropic, OpenAI, Google)
+- Redis for caching
+
+### Shared Packages
+
+| Package | Purpose |
+|---------|---------|
+| `@vibex/types` | Shared TypeScript type definitions |
+| `@vibex/constants` | Shared constants (integrations, platforms) |
+| `@repo/typescript-config` | Shared TypeScript configurations |
+| `@repo/eslint-config` | Shared ESLint configurations |
+
+## Data Flow
+
+### Request Flow
+
+1. **User sends message** in the chat interface
+2. **Frontend streams** the request to the API via SSE
+3. **API creates agent** based on the request type
+4. **Agent executes tools** to fulfill the request
+5. **Results stream back** to the frontend in real-time
+6. **Preview updates** as files are created/modified
+
+### Agent Delegation
+
+Agents can delegate to each other:
+
+```
+User: "Add a user profile page with database"
+              │
+              ▼
+       ┌──────────────┐
+       │ Coder Agent  │ ← Primary handler for UI requests
+       └──────┬───────┘
+              │ Needs database work
+              ▼
+       ┌──────────────┐
+       │Backend Agent │ ← Handles schema, migrations, RLS
+       └──────┬───────┘
+              │ Returns to Coder
+              ▼
+       ┌──────────────┐
+       │ Coder Agent  │ ← Completes UI with DB integration
+       └──────────────┘
+```
+
+## Database Schema
+
+Vibe uses PostgreSQL with Drizzle ORM:
+
+| Table | Purpose |
+|-------|---------|
+| `users` | User accounts and authentication |
+| `projects` | Project metadata and settings |
+| `messages` | Chat history and file changes |
+| `connections` | API key integrations |
+| `projectIntegrations` | OAuth integrations per project |
+
+## File Structure
+
+```
+vibeagent/
+├── apps/
+│   ├── api/                 # Hono backend
+│   │   ├── src/
+│   │   │   ├── agents/      # Agent implementations
+│   │   │   ├── tools/       # Tool implementations
+│   │   │   ├── context/     # Context management
+│   │   │   ├── features/    # Feature modules
+│   │   │   └── lib/         # Utilities
+│   │   └── drizzle/         # Database migrations
+│   ├── web/                 # Next.js frontend
+│   │   ├── app/             # App router pages
+│   │   ├── components/      # React components
+│   │   └── stores/          # Zustand stores
+│   └── docs/                # Documentation (Fumadocs)
+├── packages/
+│   ├── types/               # Shared types
+│   ├── constants/           # Shared constants
+│   ├── typescript-config/   # TS configs
+│   └── eslint-config/       # ESLint configs
+├── turbo.json               # Turbo configuration
+└── package.json             # Root workspace
+```
+
+## Next Steps
+
+- Learn about the [Multi-Agent System](/docs/concepts/agents)
+- Explore available [Tools](/docs/concepts/tools)
+- Understand [Context Management](/docs/concepts/context)

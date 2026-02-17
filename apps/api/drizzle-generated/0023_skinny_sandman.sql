@@ -1,0 +1,1 @@
+ALTER TABLE "action_preferences" DROP COLUMN "favorites";

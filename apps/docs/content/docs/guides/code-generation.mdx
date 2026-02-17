@@ -1,0 +1,294 @@
+---
+title: Code Generation
+description: Master Vibe's code generation capabilities to create, edit, and refactor code efficiently.
+icon: Code
+---
+
+# Code Generation
+
+Vibe's AI agents can generate, modify, and refactor code across your entire project. This guide covers how to get the best results from code generation.
+
+## Creating New Files
+
+### Single File Creation
+
+Request a new file with a description:
+
+```
+Create a React component for a pricing card with three tiers: Basic, Pro, and Enterprise
+```
+
+Vibe will:
+1. Determine the appropriate file path based on your project structure
+2. Generate the complete file contents
+3. Show you a preview before writing to disk
+
+### Specifying File Paths
+
+Be explicit about where files should go:
+
+```
+Create src/components/ui/pricing-card.tsx with a PricingCard component
+```
+
+### Multiple Files at Once
+
+Create related files together:
+
+```
+Create a complete CRUD API for blog posts including:
+- Database model in src/db/schema.ts
+- API routes in src/app/api/posts/route.ts
+- Type definitions in src/types/post.ts
+```
+
+## Editing Existing Code
+
+### Targeted Edits
+
+Make specific changes:
+
+```
+In src/components/Button.tsx, add a new "ghost" variant that has no background
+```
+
+### Refactoring
+
+Improve code structure:
+
+```
+Refactor the UserService class to use dependency injection for the database client
+```
+
+### Bug Fixes
+
+Describe the issue and let Vibe find the solution:
+
+```
+The form submits twice when clicking the submit button. The form is in src/components/ContactForm.tsx
+```
+
+## Understanding Diffs
+
+When Vibe edits files, you'll see diffs showing exactly what changed:
+
+```diff
+- const [loading, setLoading] = useState(false);
++ const [loading, setLoading] = useState(false);
++ const [error, setError] = useState<string | null>(null);
+```
+
+- **Red lines (-)**: Code being removed
+- **Green lines (+)**: Code being added
+- **Context**: Surrounding code for reference
+
+## Code Quality
+
+### Following Patterns
+
+Vibe learns from your existing code:
+
+```
+Create a new hook for managing form state following the same pattern as useAuth in src/hooks/useAuth.ts
+```
+
+### TypeScript Support
+
+Vibe generates fully typed TypeScript:
+
+```
+Add TypeScript types for the API response from /api/users
+```
+
+### Best Practices
+
+Generated code follows modern best practices:
+
+- Proper error handling
+- Accessible markup
+- Performance optimizations
+- Security considerations
+
+<Callout type="info">
+Vibe automatically detects your project's configuration (ESLint, Prettier, TypeScript settings) and generates code that matches your style.
+</Callout>
+
+## Multi-File Operations
+
+### Feature Development
+
+Build complete features spanning multiple files:
+
+```
+Add a user profile page with:
+- Profile display component
+- Edit profile form
+- API routes for fetching and updating
+- Database queries
+```
+
+### Consistency
+
+Vibe maintains consistency across related files:
+
+- Matching type definitions
+- Consistent naming conventions
+- Proper imports and exports
+
+## Working with Frameworks
+
+### Next.js
+
+```
+Create a new page at /dashboard with server-side data fetching
+```
+
+```
+Add a server action for the newsletter signup form
+```
+
+### React
+
+```
+Create a custom hook for infinite scroll pagination
+```
+
+```
+Build a compound component for a Tabs interface
+```
+
+### Expo/React Native
+
+```
+Create a bottom tab navigator with Home, Search, and Profile screens
+```
+
+## Code Explanation
+
+Ask Vibe to explain code:
+
+```
+Explain how the authentication middleware works in this file
+```
+
+```
+What does this regex do: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+```
+
+## Applying Changes
+
+### Review Before Applying
+
+Always review generated code:
+
+1. Check the logic matches your intent
+2. Verify file paths are correct
+3. Look for any hardcoded values that should be configurable
+
+### Apply Individual Files
+
+Click **Apply** on specific files to write only those changes.
+
+### Apply All Changes
+
+Click **Apply All** to write all generated files at once.
+
+<Callout type="warning">
+Changes are written immediately when you click Apply. Use version control (git) to easily revert if needed.
+</Callout>
+
+## Iterating on Code
+
+### Making Adjustments
+
+After applying code, request changes:
+
+```
+Actually, change the button color to blue instead of green
+```
+
+### Undoing Changes
+
+If you need to revert:
+
+```
+Undo the last changes to src/components/Button.tsx
+```
+
+Or use git:
+
+```
+Run git checkout src/components/Button.tsx
+```
+
+## Tips for Better Results
+
+### Provide Examples
+
+```
+Create a Card component similar to this:
+
+interface CardProps {
+  title: string;
+  children: React.ReactNode;
+}
+
+Make it use our existing styles from tailwind.config.ts
+```
+
+### Specify Technologies
+
+```
+Use Zod for validation and React Hook Form for the form state
+```
+
+### Include Constraints
+
+```
+Create a date picker component. Don't use any external libraries, just native HTML and CSS.
+```
+
+### Reference Documentation
+
+```
+Add a Stripe checkout following the latest Next.js App Router integration guide
+```
+
+## Common Patterns
+
+### API Route + Frontend
+
+```
+Create a contact form that:
+1. Has fields for name, email, and message
+2. Validates input on the client
+3. Submits to a new API route
+4. Shows success/error states
+5. Sends an email using Resend
+```
+
+### Database Operations
+
+```
+Add a feature to soft-delete users:
+- Add a deletedAt column to the users table
+- Update queries to exclude deleted users
+- Add an API endpoint for deletion
+- Add a restore function for admins
+```
+
+### Authentication Flow
+
+```
+Set up a password reset flow:
+- Request reset page with email input
+- API to generate and send reset token
+- Reset password page with token validation
+- Update password endpoint
+```
+
+## Next Steps
+
+- [Preview Panel](/docs/guides/preview) - See generated code in action
+- [Terminal](/docs/guides/terminal) - Run build and test commands
+- [Supabase](/docs/guides/supabase) - Database operations with code generation

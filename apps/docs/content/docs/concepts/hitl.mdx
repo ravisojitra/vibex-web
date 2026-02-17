@@ -1,0 +1,262 @@
+---
+title: Human-in-the-Loop
+description: Understand how Vibe's HITL system keeps you in control of important decisions and operations.
+icon: UserCheck
+---
+
+# Human-in-the-Loop (HITL)
+
+Vibe uses a Human-in-the-Loop (HITL) system to ensure you maintain control over important operations. Instead of acting autonomously on everything, Vibe asks for your input when decisions matter.
+
+## Why HITL?
+
+Building software involves consequential decisions:
+
+- Deleting files or data
+- Making API calls to external services
+- Committing and pushing code
+- Running potentially destructive commands
+
+HITL ensures you approve these actions before they happen.
+
+## Types of HITL Interactions
+
+### Approval Requests
+
+Before risky operations, Vibe asks for permission:
+
+```
+I'm about to delete the users table. This will remove all user data.
+
+[ Cancel ]  [ Approve ]
+```
+
+**Common approval scenarios:**
+- Deleting files or directories
+- Dropping database tables
+- Force pushing to git
+- Running commands with side effects
+
+### Clarification Requests
+
+When Vibe needs more information:
+
+```
+I can create the authentication system using either:
+
+1. Session-based auth (traditional, server-side)
+2. JWT tokens (stateless, client-side)
+
+Which approach would you prefer?
+```
+
+### Choice Selection
+
+When multiple valid options exist:
+
+```
+Which database provider should I configure?
+
+○ Supabase (recommended)
+○ PlanetScale
+○ Neon
+○ Local PostgreSQL
+```
+
+### Confirmation Dialogs
+
+For actions with significant impact:
+
+```
+Commit message: "Add user authentication with Supabase"
+
+Files to be committed:
+- src/lib/supabase.ts (new)
+- src/app/login/page.tsx (new)
+- src/middleware.ts (modified)
+
+[ Cancel ]  [ Commit ]
+```
+
+## When Does HITL Activate?
+
+### Always Requires Approval
+
+| Action | Why |
+|--------|-----|
+| File deletion | Data loss risk |
+| Database drops | Data loss risk |
+| Git push | External impact |
+| API key usage | Security |
+| Payment operations | Financial impact |
+
+### Sometimes Requires Approval
+
+| Action | Condition |
+|--------|-----------|
+| File creation | Only if overwriting |
+| Package installation | Only for dev dependencies with known issues |
+| Config changes | Only if affects security |
+
+### Never Requires Approval
+
+| Action | Why |
+|--------|-----|
+| Reading files | No side effects |
+| Generating code previews | No changes until applied |
+| Running dev server | Reversible |
+| Running tests | No side effects |
+
+## Responding to HITL
+
+### Approving Actions
+
+Click **Approve** or **Yes** to proceed with the action.
+
+### Rejecting Actions
+
+Click **Cancel** or **No** to stop the action. Vibe will ask for alternative instructions.
+
+### Providing Clarification
+
+Type your response or select from options provided.
+
+### Modifying Before Approval
+
+Sometimes you can modify the proposed action:
+
+```
+I'm about to commit with message: "Update user model"
+
+[ Edit Message ]  [ Cancel ]  [ Commit ]
+```
+
+## HITL in Practice
+
+### Example: Database Migration
+
+1. **Request:** "Add a status column to the posts table"
+
+2. **Vibe generates migration:**
+   ```sql
+   ALTER TABLE posts ADD COLUMN status TEXT DEFAULT 'draft';
+   ```
+
+3. **HITL prompt:**
+   ```
+   Ready to run this migration on your database.
+   This will add a 'status' column to the posts table.
+
+   [ View SQL ]  [ Cancel ]  [ Run Migration ]
+   ```
+
+4. **You approve:** Click "Run Migration"
+
+5. **Confirmation:** "Migration completed successfully"
+
+### Example: API Integration
+
+1. **Request:** "Send a test email using Resend"
+
+2. **HITL prompt:**
+   ```
+   About to send an email:
+   To: test@example.com
+   Subject: Test from Vibe
+
+   This will use your Resend API quota.
+
+   [ Cancel ]  [ Send ]
+   ```
+
+3. **You approve or modify recipient**
+
+## Configuration
+
+### Adjusting HITL Sensitivity
+
+<Callout type="info">
+HITL settings can be adjusted in project settings. However, some approvals (like file deletion) are always required.
+</Callout>
+
+### Trust Levels
+
+| Level | Behavior |
+|-------|----------|
+| Strict | Approve all side effects |
+| Normal | Approve destructive actions |
+| Relaxed | Approve only high-risk actions |
+
+## Best Practices
+
+### Review Before Approving
+
+Always read what's being proposed:
+
+- Check file paths are correct
+- Verify the operation matches your intent
+- Understand the impact
+
+### Provide Clear Feedback
+
+If you reject an action, explain why:
+
+```
+Don't delete that file. Instead, rename it to .backup
+```
+
+### Use HITL for Learning
+
+HITL interactions help you understand what Vibe is doing:
+
+```
+Can you explain what this migration will do before I approve it?
+```
+
+## Security Implications
+
+### API Key Protection
+
+HITL prevents accidental exposure:
+
+```
+About to add STRIPE_KEY to the response object.
+This would expose the key to clients.
+
+[ Cancel - Don't expose ]  [ I understand, proceed ]
+```
+
+### Data Protection
+
+HITL guards against data loss:
+
+```
+This will delete 1,247 user records.
+Are you sure?
+
+[ Cancel ]  [ Delete All ]
+```
+
+## Troubleshooting
+
+### Too Many Approvals
+
+If you're getting too many prompts:
+
+```
+For this session, auto-approve file creation in src/components/
+```
+
+### Not Enough Approvals
+
+If Vibe is doing things without asking:
+
+```
+Always ask before modifying config files
+```
+
+## Related Concepts
+
+- [Agents](/docs/concepts/agents) - How agents use HITL
+- [Tools](/docs/concepts/tools) - Which tools require approval
+- [Skills](/docs/guides/skills) - Skills with HITL integration

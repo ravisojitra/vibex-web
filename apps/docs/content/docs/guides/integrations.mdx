@@ -1,0 +1,316 @@
+---
+title: Integrations
+description: Connect external services like email, payments, project management, and AI to extend your application's capabilities.
+icon: Plug
+---
+
+# Integrations
+
+Vibe connects to a variety of external services, allowing you to add powerful features to your applications without complex setup.
+
+## Available Integrations
+
+| Service | Category | What It Does |
+|---------|----------|--------------|
+| [Supabase](/docs/guides/supabase) | Database | PostgreSQL database, auth, storage, edge functions |
+| Resend | Email | Transactional emails, templates, deliverability |
+| Dodo Payments | Payments | Accept payments, subscriptions, invoicing |
+| Linear | Project Management | Issues, projects, cycles, roadmaps |
+| Notion | Productivity | Databases, pages, content management |
+| Firecrawl | Web Scraping | Crawl websites, extract data |
+| OpenAI | AI | GPT models for AI features |
+| Anthropic | AI | Claude models for AI features |
+
+## How Integrations Work
+
+### Connection Flow
+
+1. **Connect** - Provide API keys or OAuth authorization
+2. **Configure** - Set up the integration for your needs
+3. **Use** - Ask Vibe to use the service in your app
+
+### Environment Variables
+
+Most integrations require API keys stored as environment variables:
+
+```bash
+RESEND_API_KEY=re_xxxxx
+DODO_API_KEY=dodo_xxxxx
+LINEAR_API_KEY=lin_xxxxx
+NOTION_API_KEY=secret_xxxxx
+```
+
+<Callout type="info">
+Vibe securely stores your API keys and never exposes them in generated code.
+</Callout>
+
+## Email (Resend)
+
+Send transactional emails from your application.
+
+### Setup
+
+```
+Set up Resend for sending emails
+```
+
+### Sending Emails
+
+```
+Send a welcome email when a user signs up
+```
+
+```typescript
+await resend.emails.send({
+  from: 'welcome@yourapp.com',
+  to: user.email,
+  subject: 'Welcome to Our App',
+  html: '<h1>Welcome!</h1>'
+})
+```
+
+### Email Templates
+
+```
+Create an email template for password reset
+```
+
+### Common Use Cases
+
+- Welcome emails
+- Password reset
+- Order confirmations
+- Notification emails
+- Marketing campaigns
+
+## Payments (Dodo)
+
+Accept payments and manage subscriptions.
+
+### Setup
+
+```
+Set up Dodo Payments for accepting payments
+```
+
+### One-Time Payments
+
+```
+Add a checkout flow for purchasing a product
+```
+
+### Subscriptions
+
+```
+Create subscription tiers: Basic ($9/mo), Pro ($29/mo), Enterprise ($99/mo)
+```
+
+### Webhooks
+
+```
+Handle the payment.completed webhook to grant access
+```
+
+## Project Management (Linear)
+
+Integrate with Linear for issue tracking.
+
+### Setup
+
+```
+Connect Linear to this project
+```
+
+### Creating Issues
+
+```
+Create a Linear issue for this bug when a user reports an error
+```
+
+### Syncing Data
+
+```
+Fetch all open issues assigned to me from Linear
+```
+
+### Automation
+
+```
+Automatically create a Linear issue when a production error occurs
+```
+
+## Productivity (Notion)
+
+Connect Notion databases and pages.
+
+### Setup
+
+```
+Connect my Notion workspace
+```
+
+### Reading Data
+
+```
+Fetch blog posts from my Notion content database
+```
+
+### Writing Data
+
+```
+Create a new page in Notion when a form is submitted
+```
+
+### Use Cases
+
+- CMS for blog content
+- Form submission storage
+- Documentation sync
+- Knowledge base
+
+## Web Scraping (Firecrawl)
+
+Extract data from websites.
+
+### Setup
+
+```
+Set up Firecrawl for web scraping
+```
+
+### Scraping Pages
+
+```
+Scrape the pricing page from competitor.com and extract the plan details
+```
+
+### Crawling Sites
+
+```
+Crawl the documentation site and extract all article content
+```
+
+## AI Integration
+
+### OpenAI
+
+```
+Add a chatbot feature using OpenAI's GPT-4
+```
+
+```
+Use OpenAI to generate product descriptions
+```
+
+### Anthropic
+
+```
+Use Claude to summarize long documents
+```
+
+```
+Add an AI assistant that helps users fill out forms
+```
+
+## Using Integrations in Chat
+
+### Natural Language Commands
+
+Vibe understands integration context:
+
+```
+Send an email to the user confirming their order
+```
+
+```
+Create a Linear issue for the bug we just discussed
+```
+
+```
+Fetch the latest blog post from Notion and display it
+```
+
+### Multi-Integration Workflows
+
+Combine integrations for complex workflows:
+
+```
+When a user completes a purchase:
+1. Send confirmation email via Resend
+2. Create a task in Linear for fulfillment
+3. Update the order status in Supabase
+```
+
+## Managing Connections
+
+### Viewing Connected Services
+
+Check which services are connected in your project settings.
+
+### Adding Connections
+
+```
+Connect my Stripe account for payments
+```
+
+### Removing Connections
+
+```
+Disconnect the Notion integration
+```
+
+## Security Considerations
+
+### API Key Safety
+
+<Callout type="warning">
+Never commit API keys to version control. Always use environment variables.
+</Callout>
+
+### Permission Scopes
+
+Each integration has specific permission scopes. Only grant the permissions needed.
+
+### Data Privacy
+
+Be mindful of what data you send to external services. Review their privacy policies.
+
+## Troubleshooting
+
+### Connection Issues
+
+```
+The Resend integration isn't working. Can you check the configuration?
+```
+
+### API Errors
+
+```
+I'm getting a 401 error from the Linear API. Help me debug it.
+```
+
+### Rate Limits
+
+```
+We're hitting Notion's rate limit. Help me add caching.
+```
+
+## Building Custom Integrations
+
+For services not listed, you can add your own:
+
+```
+Create an integration with the Stripe API for payment processing
+```
+
+Vibe will:
+1. Set up the SDK
+2. Configure authentication
+3. Create helper functions
+4. Handle errors properly
+
+## Next Steps
+
+- [Supabase Guide](/docs/guides/supabase) - Deep dive into database integration
+- [Skills System](/docs/guides/skills) - Automated integration workflows
+- [Code Generation](/docs/guides/code-generation) - Build integration features

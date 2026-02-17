@@ -1,0 +1,276 @@
+---
+title: Docker Setup
+description: Deploy Vibe using Docker Compose for quick local or production setup.
+icon: Container
+---
+
+# Docker Setup
+
+This guide walks you through deploying Vibe using Docker Compose.
+
+<Callout type="info">
+Estimated time: 10-15 minutes
+</Callout>
+
+## Prerequisites
+
+- Docker 24+ and Docker Compose v2
+- At least one AI provider API key (Anthropic or OpenAI)
+- 4GB+ available RAM
+
+## Quick Start
+
+<Steps>
+  <Step title="Clone the Repository">
+    <Terminal>
+{`git clone https://github.com/vibex/vibe.git
+cd vibe`}
+    </Terminal>
+  </Step>
+
+  <Step title="Create Environment File">
+    <Terminal>
+{`cp .env.example .env`}
+    </Terminal>
+
+    Open `.env` in your editor and configure the required variables:
+
+    ```bash
+    # Database (preconfigured for Docker)
+    DATABASE_URL=postgresql://postgres:password@db:5432/vibe
+
+    # Redis (preconfigured for Docker)
+    REDIS_URL=redis://redis:6379
+
+    # AI Provider - At least one required
+    ANTHROPIC_API_KEY=sk-ant-your-key-here
+    # OPENAI_API_KEY=sk-your-key-here
+
+    # Authentication
+    BETTER_AUTH_SECRET=generate-a-random-32-char-string
+    BETTER_AUTH_URL=http://localhost:3000
+
+    # Optional: External services
+    # GITHUB_CLIENT_ID=
+    # GITHUB_CLIENT_SECRET=
+    # SUPABASE_URL=
+    # SUPABASE_ANON_KEY=
+    ```
+
+    <Callout type="tip">
+    Generate a secure secret: `openssl rand -base64 32`
+    </Callout>
+  </Step>
+
+  <Step title="Start Services">
+    <Terminal>
+{`docker compose up -d`}
+    </Terminal>
+
+    This starts:
+    - **web** - Frontend on `http://localhost:3000`
+    - **api** - Backend on `http://localhost:3001`
+    - **db** - PostgreSQL database
+    - **redis** - Redis cache
+  </Step>
+
+  <Step title="Run Database Migrations">
+    <Terminal>
+{`docker compose exec api bun run db:migrate`}
+    </Terminal>
+  </Step>
+
+  <Step title="Verify Installation">
+    Open `http://localhost:3000` in your browser.
+
+    Check service health:
+    <Terminal>
+{`docker compose ps
+docker compose logs -f`}
+    </Terminal>
+  </Step>
+</Steps>
+
+## Docker Compose Configuration
+
+The default `docker-compose.yml` includes:
+
+```yaml
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://api:3001
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    ports:
+      - "3001:3001"
+    env_file:
+      - .env
+    depends_on:
+      - db
+      - redis
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: vibe
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
+```
+
+## Production Configuration
+
+For production deployments, update your configuration:
+
+### 1. Use Secure Passwords
+
+```bash
+# Generate secure database password
+POSTGRES_PASSWORD=$(openssl rand -base64 32)
+
+# Update DATABASE_URL
+DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/vibe
+```
+
+### 2. Configure External URLs
+
+```bash
+BETTER_AUTH_URL=https://your-domain.com
+NEXT_PUBLIC_API_URL=https://api.your-domain.com
+```
+
+### 3. Add Reverse Proxy
+
+Use nginx or Traefik in front of your containers:
+
+```yaml
+services:
+  traefik:
+    image: traefik:v3.0
+    command:
+      - "--api.insecure=true"
+      - "--providers.docker=true"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+```
+
+### 4. Enable HTTPS
+
+Add Let's Encrypt for automatic SSL:
+
+```yaml
+command:
+  - "--certificatesresolvers.le.acme.email=you@example.com"
+  - "--certificatesresolvers.le.acme.storage=/letsencrypt/acme.json"
+  - "--certificatesresolvers.le.acme.httpchallenge.entrypoint=web"
+```
+
+## Managing the Deployment
+
+### View Logs
+
+<Terminal>
+{`# All services
+docker compose logs -f
+
+# Specific service
+docker compose logs -f api`}
+</Terminal>
+
+### Restart Services
+
+<Terminal>
+{`# Restart all
+docker compose restart
+
+# Restart specific service
+docker compose restart api`}
+</Terminal>
+
+### Update to Latest Version
+
+<Terminal>
+{`git pull origin main
+docker compose build
+docker compose up -d
+docker compose exec api bun run db:migrate`}
+</Terminal>
+
+### Backup Database
+
+<Terminal>
+{`docker compose exec db pg_dump -U postgres vibe > backup.sql`}
+</Terminal>
+
+### Restore Database
+
+<Terminal>
+{`docker compose exec -T db psql -U postgres vibe < backup.sql`}
+</Terminal>
+
+## Troubleshooting
+
+### Container won't start
+
+Check logs for errors:
+<Terminal>
+{`docker compose logs api`}
+</Terminal>
+
+Common issues:
+- Missing environment variables
+- Port already in use
+- Insufficient memory
+
+### Database connection failed
+
+Ensure the database is ready:
+<Terminal>
+{`docker compose exec db pg_isready`}
+</Terminal>
+
+### API not responding
+
+Check the API health endpoint:
+<Terminal>
+{`curl http://localhost:3001/health`}
+</Terminal>
+
+## Next Steps
+
+- Configure all [Environment Variables](/docs/self-hosting/env-vars)
+- Set up [GitHub OAuth](/docs/guides/integrations) for code push
+- Configure [Supabase](/docs/guides/integrations) for database
+- Review [Scaling options](/docs/self-hosting/scaling)

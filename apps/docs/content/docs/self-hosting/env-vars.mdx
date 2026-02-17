@@ -1,0 +1,231 @@
+---
+title: Environment Variables
+description: Complete reference for all Vibe environment variables.
+icon: Settings
+---
+
+# Environment Variables
+
+This page documents all environment variables used by Vibe.
+
+## Required Variables
+
+These variables must be set for Vibe to function.
+
+### Database
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `DATABASE_URL` | PostgreSQL connection string | `postgresql://user:pass@host:5432/vibe` |
+
+### Redis
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `REDIS_URL` | Redis connection string | `redis://localhost:6379` |
+
+### Authentication
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `BETTER_AUTH_SECRET` | Secret key for session signing (min 32 chars) | `your-random-secret-key-at-least-32-characters` |
+| `BETTER_AUTH_URL` | Public URL of your Vibe instance | `https://vibe.example.com` |
+
+### AI Providers
+
+At least one AI provider is required.
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `ANTHROPIC_API_KEY` | Anthropic API key | `sk-ant-api03-...` |
+| `OPENAI_API_KEY` | OpenAI API key | `sk-proj-...` |
+| `GOOGLE_AI_API_KEY` | Google AI API key | `AIza...` |
+
+<Callout type="info">
+We recommend Anthropic Claude for best results. Vibe is optimized for Claude models.
+</Callout>
+
+## Optional Variables
+
+### Application
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `NODE_ENV` | Environment mode | `development` |
+| `PORT` | API server port | `3001` |
+| `WEB_PORT` | Web server port | `3000` |
+| `LOG_LEVEL` | Logging verbosity | `info` |
+
+### GitHub Integration
+
+Required for code push and repository features.
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `GITHUB_CLIENT_ID` | GitHub OAuth App Client ID | `Iv1.abc123...` |
+| `GITHUB_CLIENT_SECRET` | GitHub OAuth App Client Secret | `secret...` |
+| `GITHUB_REDIRECT_URI` | OAuth callback URL | `https://vibe.example.com/api/github/callback` |
+
+<Callout type="tip">
+Create a GitHub OAuth App at [github.com/settings/developers](https://github.com/settings/developers)
+</Callout>
+
+### Supabase Integration
+
+Required for database features.
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `SUPABASE_CLIENT_ID` | Supabase OAuth Client ID | `...` |
+| `SUPABASE_CLIENT_SECRET` | Supabase OAuth Client Secret | `...` |
+| `SUPABASE_REDIRECT_URI` | OAuth callback URL | `https://vibe.example.com/api/supabase/callback` |
+
+### Vercel Integration
+
+Required for deployment features.
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `VERCEL_CLIENT_ID` | Vercel OAuth Client ID | `...` |
+| `VERCEL_CLIENT_SECRET` | Vercel OAuth Client Secret | `...` |
+| `VERCEL_REDIRECT_URI` | OAuth callback URL | `https://vibe.example.com/api/vercel/callback` |
+
+### Analytics
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `POSTHOG_API_KEY` | PostHog project API key | `phc_...` |
+| `POSTHOG_HOST` | PostHog instance URL | `https://app.posthog.com` |
+
+### Additional AI Providers
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `OPENROUTER_API_KEY` | OpenRouter API key for model routing | `sk-or-...` |
+
+### Security
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `CORS_ORIGINS` | Allowed CORS origins (comma-separated) | `http://localhost:3000` |
+| `RATE_LIMIT_MAX` | Max requests per minute | `100` |
+| `SESSION_EXPIRY` | Session expiry in seconds | `86400` (24 hours) |
+
+### Encryption
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `ENCRYPTION_KEY` | Key for encrypting stored credentials | 32-byte hex string |
+
+<Callout type="warning">
+If you set `ENCRYPTION_KEY` after storing credentials, existing credentials will become unreadable.
+</Callout>
+
+## Environment File Example
+
+Here's a complete `.env` file template:
+
+```bash
+# ============================================
+# REQUIRED
+# ============================================
+
+# Database
+DATABASE_URL=postgresql://postgres:password@localhost:5432/vibe
+
+# Redis
+REDIS_URL=redis://localhost:6379
+
+# Authentication
+BETTER_AUTH_SECRET=your-super-secret-key-at-least-32-characters-long
+BETTER_AUTH_URL=http://localhost:3000
+
+# AI Provider (at least one required)
+ANTHROPIC_API_KEY=sk-ant-api03-...
+# OPENAI_API_KEY=sk-proj-...
+
+# ============================================
+# OPTIONAL - External Services
+# ============================================
+
+# GitHub (for code push)
+# GITHUB_CLIENT_ID=
+# GITHUB_CLIENT_SECRET=
+# GITHUB_REDIRECT_URI=http://localhost:3000/api/github/callback
+
+# Supabase (for database features)
+# SUPABASE_CLIENT_ID=
+# SUPABASE_CLIENT_SECRET=
+# SUPABASE_REDIRECT_URI=http://localhost:3000/api/supabase/callback
+
+# Vercel (for deployment)
+# VERCEL_CLIENT_ID=
+# VERCEL_CLIENT_SECRET=
+# VERCEL_REDIRECT_URI=http://localhost:3000/api/vercel/callback
+
+# ============================================
+# OPTIONAL - Application
+# ============================================
+
+NODE_ENV=development
+PORT=3001
+WEB_PORT=3000
+LOG_LEVEL=info
+
+# ============================================
+# OPTIONAL - Analytics
+# ============================================
+
+# POSTHOG_API_KEY=
+# POSTHOG_HOST=https://app.posthog.com
+```
+
+## Per-Environment Configuration
+
+### Development
+
+```bash
+NODE_ENV=development
+BETTER_AUTH_URL=http://localhost:3000
+LOG_LEVEL=debug
+```
+
+### Production
+
+```bash
+NODE_ENV=production
+BETTER_AUTH_URL=https://vibe.example.com
+LOG_LEVEL=info
+CORS_ORIGINS=https://vibe.example.com
+```
+
+## Secrets Management
+
+For production, consider using:
+
+- **Docker Secrets** - Native Docker secret management
+- **AWS Secrets Manager** - AWS-hosted secrets
+- **HashiCorp Vault** - Enterprise secrets management
+- **1Password CLI** - Developer-friendly secrets
+
+Example with Docker Secrets:
+
+```yaml
+services:
+  api:
+    secrets:
+      - db_password
+      - anthropic_key
+
+secrets:
+  db_password:
+    external: true
+  anthropic_key:
+    external: true
+```
+
+## Related
+
+- [Docker Setup](/docs/self-hosting/docker) - Container deployment
+- [Kubernetes](/docs/self-hosting/kubernetes) - Production deployment
+- [Database Setup](/docs/self-hosting/database) - PostgreSQL configuration

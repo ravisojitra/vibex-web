@@ -1,0 +1,112 @@
+---
+title: Getting Started
+description: Get up and running with Vibe in 5 minutes.
+icon: Play
+---
+
+# Quick Start
+
+This guide will get you building with Vibe in under 5 minutes.
+
+<Callout type="tip">
+This guide uses the hosted version of Vibe. For self-hosting, see the [Installation guide](/docs/getting-started/installation).
+</Callout>
+
+## Step 1: Create an Account
+
+1. Go to [vibe.dev](https://vibe.dev)
+2. Click **Sign Up**
+3. Create an account with your email or sign in with Google
+
+## Step 2: Start a New Project
+
+Once logged in, you'll see the main chat interface. This is where you'll interact with Vibe to build your application.
+
+<Steps>
+  <Step title="Describe Your App">
+    In the chat input, describe what you want to build. Be specific about features and functionality.
+
+    **Example prompt:**
+    ```
+    Build a task management app with:
+    - User authentication
+    - Create, edit, and delete tasks
+    - Mark tasks as complete
+    - Filter by status (all, active, completed)
+    - Dark mode support
+    ```
+  </Step>
+  <Step title="Select a Boilerplate">
+    Vibe will ask you to choose a project template. For full-stack apps, select the **Next.js + Supabase** template.
+  </Step>
+  <Step title="Watch Vibe Build">
+    Vibe will start generating your application. You'll see:
+    - File creation in real-time
+    - Database schema setup
+    - UI components being built
+    - The live preview updating as code is generated
+  </Step>
+</Steps>
+
+## Step 3: Connect Supabase (Optional)
+
+For apps with a database, Vibe uses Supabase. When prompted:
+
+1. Click **Connect Supabase**
+2. Sign in to your Supabase account (or create one)
+3. Select an existing project or create a new one
+4. Vibe will automatically configure the connection
+
+<Callout type="info">
+Don't have a Supabase account? [Create one for free](https://supabase.com) - the free tier is generous for development.
+</Callout>
+
+## Step 4: Iterate and Refine
+
+Continue chatting with Vibe to refine your app:
+
+```
+Add a due date field to tasks with a date picker
+```
+
+```
+Make the task list sortable by due date
+```
+
+```
+Add email notifications when a task is due tomorrow
+```
+
+Vibe will make the changes and you'll see them reflected in the preview instantly.
+
+## Step 5: Deploy
+
+When you're ready to deploy:
+
+1. Click the **Deploy** button in the preview panel
+2. Connect your GitHub account (first time only)
+3. Connect your Vercel account
+4. Vibe will push your code to GitHub and deploy to Vercel
+
+Your app is now live!
+
+## What's Next?
+
+<Steps>
+  <Step title="Learn the Concepts">
+    Understand how Vibe works under the hood with the [Architecture guide](/docs/concepts/architecture).
+  </Step>
+  <Step title="Add Integrations">
+    Connect services like email, payments, and more. [View integrations](/docs/guides/integrations).
+  </Step>
+  <Step title="Self-Host">
+    Deploy Vibe on your own infrastructure. [Self-hosting guide](/docs/self-hosting/docker).
+  </Step>
+</Steps>
+
+## Tips for Better Results
+
+1. **Be specific** - The more detail you provide, the better the output
+2. **Iterate in small steps** - Make incremental changes rather than large rewrites
+3. **Use the preview** - Check the live preview to verify changes
+4. **Ask for explanations** - Vibe can explain the code it generates

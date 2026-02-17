@@ -1,0 +1,43 @@
+---
+title: Reference
+description: Quick reference materials for Vibe including environment variables, glossary, and changelog.
+---
+
+# Reference
+
+Quick reference materials for working with Vibe.
+
+## Quick Links
+
+| Reference | Description |
+|-----------|-------------|
+| [Environment Variables](/docs/reference/env-vars) | All configuration options |
+| [Project Structure](/docs/reference/project-structure) | Codebase organization |
+| [Tech Stack](/docs/reference/tech-stack) | Technologies used in Vibe |
+| [Glossary](/docs/reference/glossary) | Key terms and definitions |
+| [Changelog](/docs/reference/changelog) | Version history |
+| [FAQ](/docs/reference/faq) | Frequently asked questions |
+
+## Common Tasks
+
+### Find Environment Variable
+
+See [Environment Variables](/docs/self-hosting/env-vars) for complete list.
+
+### Check Version
+
+<Terminal>
+{`cat package.json | grep version`}
+</Terminal>
+
+### View API Health
+
+<Terminal>
+{`curl http://localhost:3001/health`}
+</Terminal>
+
+### Reset Database
+
+<Terminal>
+{`bun run db:migrate`}
+</Terminal>

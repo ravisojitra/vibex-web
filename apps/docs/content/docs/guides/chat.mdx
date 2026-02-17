@@ -1,0 +1,211 @@
+---
+title: Chat Interface
+description: Learn how to effectively use Vibe's AI chat interface to build applications, generate code, and manage your projects.
+icon: MessageSquare
+---
+
+# Chat Interface
+
+The chat interface is your primary way to interact with Vibe's AI agents. Through natural language conversations, you can create files, edit code, run commands, and build entire applications.
+
+## Getting Started
+
+When you open a project, the chat panel appears on the left side of your workspace. Simply type what you want to accomplish and press Enter or click the send button.
+
+<Callout type="info">
+Vibe automatically routes your request to the most appropriate agent based on your task. You don't need to specify which agent to use.
+</Callout>
+
+## Basic Commands
+
+### Creating Files
+
+Ask Vibe to create new files with specific content:
+
+```
+Create a new React component called Button with primary and secondary variants
+```
+
+```
+Add a utility function to format dates in src/utils/date.ts
+```
+
+### Editing Code
+
+Request changes to existing files:
+
+```
+Update the Button component to add a loading state
+```
+
+```
+Fix the bug in the login form where validation isn't working
+```
+
+### Asking Questions
+
+Get explanations about your codebase:
+
+```
+How does the authentication flow work?
+```
+
+```
+What does the useAuth hook do?
+```
+
+## Message Types
+
+### Your Messages
+
+Your messages appear on the right side of the chat. You can include:
+
+- **Natural language requests** - Describe what you want in plain English
+- **Code snippets** - Paste code for analysis or modification
+- **File references** - Mention specific files by path
+
+### AI Responses
+
+AI responses include:
+
+- **Text explanations** - Descriptions of what was done or recommendations
+- **Code blocks** - Generated or modified code with syntax highlighting
+- **File changes** - Diffs showing exactly what was modified
+- **Tool outputs** - Results from executed commands or operations
+
+## Working with Code
+
+### Code Generation
+
+When Vibe generates code, you'll see:
+
+1. **File path** - Where the code will be written
+2. **Language indicator** - The programming language
+3. **Full code** - The complete file contents or changes
+4. **Apply button** - Click to write changes to disk
+
+<Callout type="warning">
+Review generated code before applying. While Vibe is highly capable, you should verify the changes match your expectations.
+</Callout>
+
+### Multi-File Operations
+
+Vibe can modify multiple files in a single request:
+
+```
+Create a new API route for user registration with validation, database model, and frontend form
+```
+
+Each file change is shown separately and can be applied individually or all at once.
+
+## Streaming Responses
+
+Responses stream in real-time as the AI generates them. This allows you to:
+
+- **See progress** - Watch code being generated
+- **Stop early** - Click the stop button if the response is going in the wrong direction
+- **Save time** - Start reviewing before the full response completes
+
+### Stopping Generation
+
+Click the **Stop** button to halt generation. This is useful when:
+
+- The AI misunderstood your request
+- You see an issue early in the response
+- You want to provide additional context
+
+## Conversation Context
+
+### Message History
+
+Vibe remembers your conversation history within a project. You can:
+
+- Reference previous messages: "Actually, use TypeScript instead of JavaScript for that component"
+- Build on previous work: "Now add tests for the Button component"
+- Ask follow-up questions: "Can you explain that last change?"
+
+### Clearing History
+
+To start fresh, use the clear button in the chat header. This removes all previous messages but keeps your files unchanged.
+
+<Callout type="info">
+Clearing chat history can be useful when switching to a completely different task within the same project.
+</Callout>
+
+## Tips for Effective Prompts
+
+### Be Specific
+
+Instead of:
+```
+Make the form better
+```
+
+Try:
+```
+Add client-side validation to the signup form with error messages for invalid email and password requirements (min 8 chars, 1 uppercase, 1 number)
+```
+
+### Provide Context
+
+Include relevant details:
+```
+In the user dashboard (src/app/dashboard/page.tsx), add a chart showing monthly revenue using the recharts library we already have installed
+```
+
+### Break Down Complex Tasks
+
+For large features, work incrementally:
+
+1. "Create the database schema for a blog with posts and comments"
+2. "Add API routes for CRUD operations on posts"
+3. "Build the frontend components for displaying posts"
+4. "Add the comment functionality"
+
+### Reference Existing Code
+
+Point to examples in your codebase:
+```
+Create a new Card component following the same pattern as the Button component in src/components/ui/button.tsx
+```
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+|----------|--------|
+| `Enter` | Send message |
+| `Shift + Enter` | New line in message |
+| `Escape` | Stop generation |
+| `Cmd/Ctrl + K` | Focus chat input |
+
+## Common Patterns
+
+### Starting a New Feature
+
+```
+I want to add user authentication to my app. Let's start with the database schema for users.
+```
+
+### Debugging Issues
+
+```
+The app crashes when I click submit on the contact form. Here's the error: [paste error]. The form is in src/components/ContactForm.tsx
+```
+
+### Refactoring
+
+```
+Refactor the UserList component to use React Query instead of useEffect for data fetching
+```
+
+### Learning Your Codebase
+
+```
+Walk me through how data flows from the API to the UI in this application
+```
+
+## Next Steps
+
+- [Code Generation](/docs/guides/code-generation) - Deep dive into code creation and editing
+- [Preview Panel](/docs/guides/preview) - See your changes in real-time
+- [Terminal](/docs/guides/terminal) - Run commands through the chat

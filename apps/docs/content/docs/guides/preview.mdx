@@ -1,0 +1,231 @@
+---
+title: Live Preview
+description: Use the live preview panel to see your application changes in real-time as you build.
+icon: Eye
+---
+
+# Preview Panel
+
+The preview panel shows your running application in real-time, allowing you to see changes immediately as Vibe generates code.
+
+## Overview
+
+The preview panel appears on the right side of your workspace, displaying your application as it would appear in a browser. It automatically refreshes when files change.
+
+## Starting the Preview
+
+When you open a project, Vibe automatically:
+
+1. Installs dependencies if needed
+2. Starts the development server
+3. Displays your app in the preview panel
+
+<Callout type="info">
+The preview uses your project's actual dev server (Next.js, Vite, etc.), so you see exactly what users will see.
+</Callout>
+
+## Navigation
+
+### URL Bar
+
+The preview includes a URL bar at the top where you can:
+
+- **Navigate directly** - Enter a path like `/dashboard` to jump to that route
+- **See current URL** - View which page you're currently on
+- **Copy URL** - Share the preview URL
+
+### Browser Controls
+
+| Control | Action |
+|---------|--------|
+| Back/Forward | Navigate through history |
+| Refresh | Reload the current page |
+| Open external | Open preview in new browser tab |
+
+## Hot Reload
+
+Changes appear instantly thanks to hot module replacement (HMR):
+
+1. Vibe generates or edits code
+2. Files are written to disk
+3. Your dev server detects changes
+4. Preview updates automatically
+
+### What Triggers Refresh
+
+- Component changes
+- Style updates
+- API route modifications
+- Configuration changes
+
+### Preserved State
+
+For most changes, React state is preserved:
+- Form inputs keep their values
+- Modal states remain
+- Scroll position stays
+
+<Callout type="warning">
+Some changes require a full page reload, like modifying environment variables or server configuration.
+</Callout>
+
+## Device Simulation
+
+### Viewport Sizes
+
+Switch between device sizes to test responsive design:
+
+| Device | Width |
+|--------|-------|
+| Mobile | 375px |
+| Tablet | 768px |
+| Desktop | 1280px |
+| Full | 100% |
+
+### Testing Responsive Design
+
+```
+Make sure the navigation collapses into a hamburger menu on mobile
+```
+
+Vibe can help fix responsive issues:
+
+```
+The sidebar overlaps content on tablet sizes. Fix the layout for 768px width.
+```
+
+## Console Output
+
+### Viewing Logs
+
+The console shows:
+- `console.log` output from your app
+- Runtime errors and warnings
+- Network request information
+
+### Debugging with Console
+
+Tell Vibe about console errors:
+
+```
+I'm seeing this error in the console: "Cannot read property 'map' of undefined". It happens when I load the /users page.
+```
+
+## Working with the Preview
+
+### Interacting with Your App
+
+Click, type, and navigate in the preview just like a real browser:
+
+- Fill out forms
+- Click buttons
+- Navigate between pages
+- Test user flows
+
+### Providing Feedback
+
+Reference what you see in the preview:
+
+```
+When I click the submit button, nothing happens. The button should send the form data to the API.
+```
+
+```
+The modal appears behind the header. Fix the z-index.
+```
+
+### Capturing States
+
+Describe specific states you want to modify:
+
+```
+When the cart is empty, show a message with a link to browse products
+```
+
+## Preview for Different Frameworks
+
+### Next.js
+
+- App Router pages at their defined routes
+- API routes testable via the preview
+- Server components render correctly
+
+### React (Vite/CRA)
+
+- Single page app routing
+- Hot reload for all components
+- Environment variables loaded
+
+### Expo (React Native)
+
+- Web preview of mobile components
+- Touch simulation for gestures
+- Native component approximations
+
+## Troubleshooting
+
+### Preview Not Loading
+
+If the preview shows an error:
+
+1. Check the console for error messages
+2. Verify the dev server is running (check terminal)
+3. Try refreshing the preview
+
+```
+The preview is showing a blank page. Can you check what's wrong?
+```
+
+### Slow Updates
+
+If changes are slow to appear:
+
+```
+Can you restart the dev server? Changes aren't appearing in the preview.
+```
+
+### Port Conflicts
+
+If the default port is in use:
+
+```
+The dev server can't start on port 3000. Use port 3001 instead.
+```
+
+## Tips
+
+### Test As You Build
+
+Don't wait until features are complete:
+
+1. Ask Vibe to create the basic structure
+2. Check the preview
+3. Iterate with feedback
+4. Refine until it looks right
+
+### Use the Preview for Feedback
+
+Instead of describing issues abstractly:
+
+```
+❌ The layout looks wrong
+✅ In the preview, the sidebar is too wide and pushing content off screen
+```
+
+### Test Different States
+
+Ask Vibe to help test edge cases:
+
+```
+Show me what the user list looks like when there are no users
+```
+
+```
+Simulate a slow network to see the loading states
+```
+
+## Next Steps
+
+- [Terminal](/docs/guides/terminal) - Run commands and see output
+- [Code Generation](/docs/guides/code-generation) - Generate code with preview feedback
+- [Troubleshooting](/docs/guides/troubleshooting) - Fix common issues

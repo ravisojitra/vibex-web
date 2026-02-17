@@ -1,0 +1,175 @@
+---
+title: Installation
+description: Set up Vibe on your own infrastructure with Docker, manual installation, or cloud deployment.
+icon: Download
+---
+
+# Installation
+
+This guide covers different ways to install and run Vibe on your own infrastructure.
+
+## Installation Methods
+
+| Method | Best For | Complexity |
+|--------|----------|------------|
+| [Docker Compose](#docker-compose) | Quick local setup, small teams | Easy |
+| [Manual Installation](#manual-installation) | Development, customization | Medium |
+| [Kubernetes](#kubernetes) | Production, scaling | Advanced |
+
+## Prerequisites
+
+All installation methods require:
+
+- **Node.js 22+** - [Download](https://nodejs.org)
+- **Bun 1.3+** - [Installation guide](https://bun.sh)
+- **PostgreSQL 15+** - For database storage
+- **Redis** - For caching and queues
+
+## Docker Compose
+
+The fastest way to run Vibe locally.
+
+<Steps>
+  <Step title="Clone the Repository">
+    <Terminal>
+{`git clone https://github.com/vibex/vibe.git
+cd vibe`}
+    </Terminal>
+  </Step>
+  <Step title="Configure Environment">
+    Copy the example environment file and configure it:
+
+    <Terminal>
+{`cp .env.example .env`}
+    </Terminal>
+
+    Edit `.env` with your settings. At minimum, you need:
+
+    ```bash
+    # Required
+    DATABASE_URL=postgresql://postgres:password@db:5432/vibe
+    REDIS_URL=redis://redis:6379
+
+    # AI Provider (at least one required)
+    ANTHROPIC_API_KEY=sk-ant-...
+    # or
+    OPENAI_API_KEY=sk-...
+
+    # Authentication
+    BETTER_AUTH_SECRET=your-random-secret-min-32-chars
+    BETTER_AUTH_URL=http://localhost:3000
+    ```
+  </Step>
+  <Step title="Start Services">
+    <Terminal>
+{`docker compose up -d`}
+    </Terminal>
+
+    This starts:
+    - Web app on `http://localhost:3000`
+    - API on `http://localhost:3001`
+    - PostgreSQL database
+    - Redis cache
+  </Step>
+  <Step title="Verify Installation">
+    Open `http://localhost:3000` in your browser. You should see the Vibe interface.
+  </Step>
+</Steps>
+
+## Manual Installation
+
+For development or when you need more control.
+
+<Steps>
+  <Step title="Clone and Install Dependencies">
+    <Terminal>
+{`git clone https://github.com/vibex/vibe.git
+cd vibe
+bun install`}
+    </Terminal>
+  </Step>
+  <Step title="Set Up Database">
+    Create a PostgreSQL database:
+
+    <Terminal>
+{`createdb vibe`}
+    </Terminal>
+
+    Run migrations:
+
+    <Terminal>
+{`cd apps/api
+bun run db:migrate`}
+    </Terminal>
+  </Step>
+  <Step title="Configure Environment">
+    Create environment files for each app:
+
+    <Terminal>
+{`# API configuration
+cp apps/api/.env.example apps/api/.env
+
+# Web configuration
+cp apps/web/.env.example apps/web/.env`}
+    </Terminal>
+
+    See [Environment Variables](/docs/self-hosting/env-vars) for all configuration options.
+  </Step>
+  <Step title="Start Development Servers">
+    <Terminal>
+{`bun run dev`}
+    </Terminal>
+
+    This starts both the web app and API in development mode with hot reloading.
+  </Step>
+</Steps>
+
+## Kubernetes
+
+For production deployments, see the [Kubernetes guide](/docs/self-hosting/kubernetes).
+
+## Verify Installation
+
+After installation, verify everything is working:
+
+1. **Web Interface** - Open `http://localhost:3000`
+2. **API Health** - Check `http://localhost:3001/health`
+3. **Database** - Run `bun run db:studio` to open Drizzle Studio
+
+## Next Steps
+
+<Steps>
+  <Step title="Configure Environment Variables">
+    Review all available options in the [Environment Variables reference](/docs/self-hosting/env-vars).
+  </Step>
+  <Step title="Set Up Integrations">
+    Configure OAuth for GitHub, Supabase, and other services.
+  </Step>
+  <Step title="Build Your First Project">
+    Follow the [First Project tutorial](/docs/getting-started/first-project).
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+### Common Issues
+
+**Port already in use**
+```
+Error: listen EADDRINUSE: address already in use :::3000
+```
+Solution: Stop other services using ports 3000 or 3001, or change the port in your environment configuration.
+
+**Database connection failed**
+```
+Error: connect ECONNREFUSED 127.0.0.1:5432
+```
+Solution: Ensure PostgreSQL is running and the `DATABASE_URL` is correct.
+
+**Redis connection failed**
+```
+Error: Redis connection to localhost:6379 failed
+```
+Solution: Ensure Redis is running and the `REDIS_URL` is correct.
+
+For more help, see the [FAQ](/docs/reference/faq) or [open an issue](https://github.com/vibex/vibe/issues).

@@ -1,0 +1,59 @@
+---
+title: Core Concepts
+description: Understand the fundamental concepts behind Vibe's AI-powered coding platform.
+---
+
+# Core Concepts
+
+This section explains the key concepts that power Vibe. Understanding these will help you get the most out of the platform.
+
+## Overview
+
+Vibe is built on several foundational concepts:
+
+| Concept | Description |
+|---------|-------------|
+| [Architecture](/docs/concepts/architecture) | How Vibe's components work together |
+| [Multi-Agent System](/docs/concepts/agents) | Specialized agents for different tasks |
+| [Tools](/docs/concepts/tools) | The capabilities available to agents |
+| [Context Management](/docs/concepts/context) | How Vibe maintains conversation context |
+| [MCP Protocol](/docs/concepts/mcp) | Extensible tool discovery via Model Context Protocol |
+
+## Quick Summary
+
+### Multi-Agent Architecture
+
+Vibe uses specialized agents rather than a single monolithic AI:
+
+- **Coder Agent** - Handles UI, components, and frontend logic
+- **Backend Agent** - Manages databases, auth, and server-side code
+- **Search Agent** - Explores and understands your codebase
+
+This specialization leads to better results because each agent focuses on what it does best.
+
+### Tool-Based Execution
+
+Agents don't just generate text - they execute actions through tools:
+
+```
+User: "Create a login page"
+       ↓
+Coder Agent analyzes request
+       ↓
+Executes: create_file("app/login/page.tsx", ...)
+Executes: create_file("components/login-form.tsx", ...)
+Executes: npm_install("zod", "@hookform/resolvers")
+       ↓
+User sees: New files created, dependencies installed
+```
+
+### Context-Aware Responses
+
+Vibe maintains context across your conversation:
+
+- Remembers previous changes and decisions
+- Understands your project structure
+- Tracks file modifications and their history
+- Prunes context intelligently to stay within token limits
+
+Start with the [Architecture guide](/docs/concepts/architecture) to learn how these pieces fit together.
